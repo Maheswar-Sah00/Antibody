@@ -3,7 +3,7 @@ import {related} from './indexer.ts'
 import {join,resolve} from 'node:path'
 import {randomUUID} from 'node:crypto'
 import {AgentWorkflowRunner,OmegaRuntime,type AgentWorkflow} from '@future-agi/omega-core'
-import {ask,candidate,git,hash,json,pathCheck,probe,read,revision,snapshot,verifyPatch} from './tools.ts'
+import {ask,collect,group,candidate,git,hash,json,pathCheck,probe,read,revision,snapshot,verifyPatch} from './tools.ts'
 import {scan} from './sonar.ts'
 import {verdict} from './verdict.ts'
 import {render} from './report.ts'
@@ -15,8 +15,8 @@ function config(){
  if(!folder||!fix)throw Error('run <repo> <fix> [target] [source] [test]')
  const repo=resolve(folder)
  const fixed=revision(repo,fix)
- if(!/^[\w.-]+\.(?:m?js|ts)$/.test(test)||test.startsWith('.')||test.toLowerCase()===file.toLowerCase())throw Error('Choose a distinct root-level test module')
- return {repo,fixed,parent:revision(repo,fixed+'^'),target:revision(repo,target),file:pathCheck(file),test}
+ if(group(file).some(x=>group(test,true).some(t=>t.toLowerCase()===x.toLowerCase())))throw Error('Test overlaps source')
+ return {repo,fixed,parent:revision(repo,fixed+'^'),target:revision(repo,target),file,test}
 }
 if(cmd==='discover'){
  const repo=resolve(args[0])
@@ -43,7 +43,7 @@ const {repo,fixed,parent,target,file,test}=cfg
 const witness=snapshot(repo,fixed,test)
 const original=snapshot(repo,target,file)
 const contract=git(repo,'log','-1','--format=%B',fixed).slice(0,1500)
-const delta=git(repo,'diff','--no-ext-diff','--no-textconv',parent,fixed,'--',test).slice(0,4700)
+const delta=git(repo,'diff','--no-ext-diff','--no-textconv',parent,fixed,'--',...group(test,true)).slice(0,4700)
 const key='antibody-'+id.slice(0,12)
 const fetchResult=(name:string)=>load(path(name+'.json'))
 const runProbe=(name:string,code:string)=>probe(path(name),file,code,test,witness)
@@ -63,7 +63,7 @@ function investigate(){
  const current=revision(repo,'HEAD')
  const head=current===target?checks:runProbe('head',snapshot(repo,current,file))
  const native=probe(path('native-head'),file,snapshot(repo,current,file),test,snapshot(repo,current,test))
- return {checks,stable,reproduced,current,head,native,related:related(repo,fixed,target,file)}
+ return {checks,stable,reproduced,current,head,native,related:related(repo,fixed,target,group(file)[0])}
 }
 function propose(n:number){
  const prior=n===2?fetchResult('evaluate1'):null
@@ -96,7 +96,7 @@ async function evaluate(n:number){
  if(prop.failed)return {accepted:false,feedback:'Prior generation failed. Use a single minimal edit.'}
  const attempt=path('attempt'+n)
  const project=join(attempt,'project')
- const body=read(join(project,file))
+ const body=collect(project,file)
  if(hash(body)!==prop.source||revision(project,'HEAD')!==prop.sha)throw Error('Candidate was changed')
  const run=probe(join(attempt,'validation'),file,body,test,witness)
  const frozen=run.witness===fetchResult('history').after.witness&&run.count===fetchResult('history').after.count
@@ -117,7 +117,7 @@ function review(){
  if(state==='REVIEW_READY'&&best){
   const attempt=path('attempt'+best.n)
   verifyPatch(file,original,join(attempt,'repair.patch'),best.proposal.source)
-  if(hash(read(join(attempt,'project',file)))!==best.proposal.source)throw Error('Review artifact changed')
+  if(hash(collect(join(attempt,'project'),file))!==best.proposal.source)throw Error('Review artifact changed')
  }
  json(path('report.json'),report)
  writeFileSync(path('report.html'),render(report))
