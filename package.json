@@ -1,0 +1,34 @@
+{
+  "name": "antibody",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "demo": "node src/cli.ts demo",
+    "test": "node --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "doctor": "node src/cli.ts doctor",
+    "resume": "node src/cli.ts resume",
+    "live": "node src/live/main.ts",
+    "queue": "node src/live/queue.ts",
+    "recheck": "node src/live/recheck.ts",
+    "sonar:local": "node src/live/project.ts",
+    "coverage": "node scripts/coverage.mjs",
+    "test:queue": "node tests/queue.integration.ts",
+    "test:real": "node tests/real.integration.ts",
+    "report": "node scripts/report.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "22",
+    "c8": "^10.1.3",
+    "typescript": "5.9.3"
+  }
+}

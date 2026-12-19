@@ -1,0 +1,3 @@
+[provider_profiles.anthropic]
+service = "anthropic"
+authentication = { primary = { source = "environment", name = "ANTHROPIC_API_KEY" } }
