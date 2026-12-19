@@ -59,7 +59,7 @@ function investigate(){
  const again=runProbe('repeat',original)
  const reference=fetchResult('history').before
  const stable=same(checks,again)
- const reproduced=stable&&!checks.pass&&checks.count===reference.count&&checks.failures.every(x=>reference.failures.includes(x))
+ const reproduced=stable&&!checks.pass&&same(checks,reference)
  const current=revision(repo,'HEAD')
  const head=current===target?checks:runProbe('head',snapshot(repo,current,file))
  const native=probe(path('native-head'),file,snapshot(repo,current,file),test,snapshot(repo,current,test))
@@ -112,7 +112,7 @@ function review(){
  const attempts=[1,2].map(n=>({n,proposal:fetchResult('propose'+n),evaluation:fetchResult('evaluate'+n)})).filter(a=>!a.proposal.skipped)
  const best=attempts.at(-1)
  const v=best?.evaluation
- const state=verdict({parentFailed:!h.before.pass,fixedPassed:h.after.pass&&i.stable,targetFailed:i.reproduced,candidatePassed:v?.run?.pass===true,testsFrozen:v?.run?.witness===h.after.witness,gate:v?.accepted?v.sonar.gate:'BLOCKED',sha:best?.proposal.sha,analyzed:v?.sonar?.analyzed})
+ const state=verdict({parentFailed:!h.before.pass,fixedPassed:h.after.pass&&i.stable&&(i.checks.pass||i.reproduced),targetFailed:i.reproduced,candidatePassed:v?.run?.pass===true,testsFrozen:v?.run?.witness===h.after.witness,gate:v?.accepted?v.sonar.gate:'BLOCKED',sha:best?.proposal.sha,analyzed:v?.sonar?.analyzed})
  const report={id,config:cfg,state,history:h,investigation:i,attempts}
  if(state==='REVIEW_READY'&&best){
   const attempt=path('attempt'+best.n)

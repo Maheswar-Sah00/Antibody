@@ -39,7 +39,7 @@ Install [Tirion](https://www.tirioncode.com/) and configure ANTHROPIC_API_KEY pr
     node src/live/bootstrap.ts
     npm run live -- run runs/targets/pretty-ms c501a70 "c501a70^"
 
-Use the bootstrap command only after a fresh local Community instance is UP. It replaces the initial administrator password and stores local credentials in ignored .env.sonar. Never publish the runs directory.
+Use the bootstrap command only after a fresh local Community instance is UP. It replaces the initial administrator password and stores local credentials in ignored .env.sonar. Keep raw runs private. Only publish reviewed, allowlisted evidence.
 
 Omega checks the parent and fix using the same tests. It repeats the selected target and evaluates current HEAD separately. Tirion receives approved source modules and failure context. Tests run in a restricted Docker container with no network. The worker compares the candidate with the frozen tests, matches the scanner analysis to its exact Git revision, and checks that the generated patch recreates the scanned source. No automatic merge or push. Patches apply to the specified target only.
 
@@ -49,6 +49,39 @@ GitHub Actions runs type checks and tests. For CI analysis of this project on So
 
 The base adapter expects Node-compatible ESM and node:test, without a build step. Source and test paths must exist at the compared revisions. Static similarity is a review lead. Historical failure matches are scoped to selected tests and can become invalid after a specification change. Missing evidence blocks promotion. A first local scan can have no new-code comparison.
 
-## Unattended monitoring
+## Earlier six-hour monitor
 
 After cloning pretty-ms, run `node scripts/night.mjs`. It pins a copy of the runner, checks the upstream reference, and examines different historical fixes at ten-minute intervals over six hours. Runs are local. It logs case duration separately from polling time in runs/nightshift/events.jsonl. The same command resumes an interrupted shift. Do not run two copies. A historical repair demonstration is not a discovery of a new defect upstream.
+
+## Find related regressions
+
+When one adapter gets a fix, another adapter can still exhibit the old behavior. Antibody reuses the original assertions against modules with the same interface. Try the no-model example after installing dependencies and pulling node:22-alpine.
+
+    node scripts/build-cases.mjs
+    node src/live/scout.ts runs/lab/3 HEAD HEAD csv.js test.js > runs/scouted.json
+    node scripts/discovery.mjs runs/scouted.json
+
+Use a UTF-8 shell for redirection. Scout selects up to eight candidates from root-level JavaScript modules. Inspect the generated spec before enabling repairs. An identical function signature does not guarantee the same business rules. Confirm the shared contract with a maintainer. A CONFIRMED result means repeatable failure of the transferred assertions. CLEAN applies only to those tests.
+
+Omega runs historian and investigator as separate branches. The historian requires a failing parent and passing fix. The investigator repeats the target and ranks sibling modules. The join requires both artifacts, retests the passing module, then reruns the mapped tests twice per sibling. Only the source import changes. The current adapter works with one literal relative import, self-contained modules and a root-level test. Missing dependencies or unstable results need investigation.
+
+For a recovery demo, set ANTIBODY_STOP_AFTER=historian for one run. Exit 75 is intentional. Clear the variable and run the following with the UUID from the new runs folder.
+
+    node scripts/discovery.mjs runs/scouted.json --resume RUN-UUID
+
+Omega saves a synchronous checkpoint. The workflow reuses completed artifacts. A per-sibling journal blocks duplicate repair requests if a crash leaves a model call unresolved. Inspect partial repairs manually. Keep the spec and commits unchanged.
+
+## Seven-hour shift
+
+Complete the real Git and local repair setup above. Use a dedicated machine that stays awake. The plan includes paid model calls. Each job gets its own Omega workflow. The outer scheduler has no restart guarantee. An interrupted shift needs a fresh start for a continuous run.
+
+    node scripts/build-cases.mjs
+    node scripts/shift-v2.mjs examples/plan-v2.json
+    node scripts/morning.mjs SHIFT-UUID
+    node scripts/audit.mjs SHIFT-UUID
+
+Open runs/shift-v2/SHIFT-UUID/morning.html locally. The 43 jobs start ten minutes apart. Twelve are seeded sibling experiments with two repairs enabled. The remaining jobs replay pretty-ms history against two known buggy parents, a pinned checkout and an intermediate revision. The historical pairs were preselected from successful validations in an earlier run. This measures replay and recovery, not prevalence in unseen projects. The scheduler logs 30-second heartbeats and flags gaps over 100 seconds. Review elapsed time separately from time inside jobs.
+
+## Development disclosure
+
+Codex led the initial implementation. Tirion was the primary coding tool for the second iteration, drafting the Omega discovery graph, sibling checks, case generation, scheduler, automatic candidate selection, dashboard and audit. Codex directed the work, reviewed and corrected drafts, integrated the components, tested recovery and prepared documentation. Runtime repairs use Tirion. SonarQube Community checks isolated candidate revisions and SonarQube Cloud analyzes the public project separately.

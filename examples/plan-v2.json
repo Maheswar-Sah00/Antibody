@@ -1,0 +1,396 @@
+[
+  {
+    "label": "Seeded sibling 0",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/0.json"
+    ]
+  },
+  {
+    "label": "Repair historical parent c501a70c",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "c501a70c1954ca23b0d5407b081e72e6da90ca6f",
+      "cc2326c2cb455046d302b8e8427ef7c30bcdb579"
+    ]
+  },
+  {
+    "label": "Repair historical parent c77bbd00",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "c77bbd0026de7e4b996930640da5585ff9d0a0fe",
+      "c501a70c1954ca23b0d5407b081e72e6da90ca6f"
+    ]
+  },
+  {
+    "label": "Seeded sibling 1",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/1.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD c77bbd00",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "c77bbd0026de7e4b996930640da5585ff9d0a0fe",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD c501a70c",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "c501a70c1954ca23b0d5407b081e72e6da90ca6f",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 2",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/2.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD cc2326c2",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD c1f30cbd",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "c1f30cbd9a710e7e667bf4d3079232c8efc72e61",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 3",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/3.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD fa0e8016",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "fa0e8016bbf8c8dbebe0ee684ddf36c83953cbd9",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 8b2dff2f",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "8b2dff2f62d50aed246073f0472369532a9c8cf8",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 4",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/4.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD ebfe42eb",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "ebfe42ebe4830aa86fa978cdca208d50a1fe71a7",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD a7dc168b",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "a7dc168b395e5cb96b994eb7b67e8c77d0ed3b45",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 5",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/5.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 618aae91",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "618aae9170a45f107dda83e16212e0f8d258a44e",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 1ce8d2d7",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "1ce8d2d766663478a1a2c05a947595b007589db8",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 6",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/6.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 7a2453ac",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "7a2453ac3cfc2bfbeee908c44d4c68f4d1d75698",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD b8843362",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "b8843362be7d0ad26aff07a3d9be6260bdeb8907",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 7",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/7.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 124a6eec",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "124a6eec7f39b02a1170635d38e4a00e0f4c328b",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 614a6ece",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "614a6ece862f01077df88d3e70556a973f005ce4",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 8",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/8.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD c0c8ec50",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "c0c8ec502819e2cc06c380d69f7b348f2f1324bd",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 34b9a495",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "34b9a495c776f9467406059c56a284d9d933cab5",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 9",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/9.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD b9c75fcb",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "b9c75fcb237c7da5bdef607aa9453fa4cbc78060",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD c00947ef",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "c00947efb4d537d738d992a89eab50127465e57e",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 10",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/10.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD e5037497",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "e50374972515314977d7a63ee6bd9e4215402065",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 761af4c5",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "761af4c5017902ab0245ff9651d697ae98584106",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Seeded sibling 11",
+    "args": [
+      "scripts/discovery.mjs",
+      "runs/lab/11.json"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 25509bcd",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "25509bcd662f0db12dbb8e173d6d69dc4a63d659",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 78913861",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "78913861dd2e95bc8f0627def26b4e43c556b59a",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Historical test against current HEAD 2f55b19f",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "2f55b19fe23ce7efc19addf4f717a2fb09ef2e51",
+      "a0410bb189906b25000fc118ce06ba84c07971c6"
+    ]
+  },
+  {
+    "label": "Compatibility at intermediate revision fa0e8016",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "fa0e8016bbf8c8dbebe0ee684ddf36c83953cbd9",
+      "cc2326c2cb455046d302b8e8427ef7c30bcdb579"
+    ]
+  },
+  {
+    "label": "Compatibility at intermediate revision 8b2dff2f",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "8b2dff2f62d50aed246073f0472369532a9c8cf8",
+      "cc2326c2cb455046d302b8e8427ef7c30bcdb579"
+    ]
+  },
+  {
+    "label": "Compatibility at intermediate revision ebfe42eb",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "ebfe42ebe4830aa86fa978cdca208d50a1fe71a7",
+      "cc2326c2cb455046d302b8e8427ef7c30bcdb579"
+    ]
+  },
+  {
+    "label": "Compatibility at intermediate revision a7dc168b",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "a7dc168b395e5cb96b994eb7b67e8c77d0ed3b45",
+      "cc2326c2cb455046d302b8e8427ef7c30bcdb579"
+    ]
+  },
+  {
+    "label": "Compatibility at intermediate revision 618aae91",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "618aae9170a45f107dda83e16212e0f8d258a44e",
+      "cc2326c2cb455046d302b8e8427ef7c30bcdb579"
+    ]
+  },
+  {
+    "label": "Compatibility at intermediate revision 1ce8d2d7",
+    "args": [
+      "src/live/main.ts",
+      "run",
+      "runs/targets/pretty-ms",
+      "1ce8d2d766663478a1a2c05a947595b007589db8",
+      "cc2326c2cb455046d302b8e8427ef7c30bcdb579"
+    ]
+  }
+]
