@@ -45,10 +45,11 @@ export async function scan(dir:string,key:string,sha:string){
  for(let n=0;n<100;n++){
   const {task:t}=await api('ce/task?id='+encodeURIComponent(task))
   if(t.status==='SUCCESS'){
-   const gate=await api('qualitygates/project_status?analysisId='+encodeURIComponent(t.analysisId))
    const log=await api('project_analyses/search?project='+key+'&ps=20')
    const analyzed=log.analyses.find((a:any)=>a.key===t.analysisId)?.revision
    if(analyzed!==sha)throw Error('Sonar analysis revision mismatch')
+   if(log.analyses[0]?.key!==t.analysisId)throw Error('Analysis superseded')
+   const gate=await api('qualitygates/project_status?projectKey='+key)
    const issues=await api('issues/search?components='+key+'&resolved=false&ps=100')
    if((await api('project_analyses/search?project='+key+'&ps=1')).analyses[0]?.key!==t.analysisId)throw Error('Analysis superseded')
    return {gate:String(gate.projectStatus.status),analyzed:String(analyzed),task,analysis:t.analysisId,url:host+'/dashboard?id='+key,conditions:gate.projectStatus.conditions,issues:issues.issues.map((i:any)=>({rule:i.rule,line:i.line,message:i.message,severity:i.severity,type:i.type})),total:issues.total}
