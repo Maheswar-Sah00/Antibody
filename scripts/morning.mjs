@@ -1,3 +1,4 @@
+import {shiftPath} from './shift-path.mjs'
 /**
  * morning.mjs — Antibody morning shift report generator
  * Usage: node scripts/morning.mjs <SHIFT-UUID>
@@ -36,7 +37,7 @@ function tryJsonl(p) {
 }
 
 function dur(ms) {
-  if (ms == null || isNaN(ms)) return '—'
+  if (ms == null || Number.isNaN(ms)) return '—'
   if (ms < 1000) return ms + 'ms'
   if (ms < 60000) return (ms / 1000).toFixed(1) + 's'
   const m = Math.floor(ms / 60000)
@@ -70,7 +71,7 @@ if (!shiftId || !/^[a-f0-9-]{36}$/.test(shiftId)) {
   process.exit(1)
 }
 
-const shiftDir = resolve('runs', 'shift-v2', shiftId)
+const shiftDir = shiftPath(process.argv[2])
 if (!existsSync(shiftDir)) {
   console.error('Shift directory not found:', shiftDir)
   process.exit(1)
@@ -310,11 +311,6 @@ function renderEvidenceCard(e, idx) {
 
   // Active vs wall time
   const wallTime = e.durationMs != null ? dur(e.durationMs) : '—'
-  const activeTime = (() => {
-    if (!report || !report.investigation) return null
-    // No explicit active time in schema — show wallTime
-    return null
-  })()
 
   // For reviewable runs: show SHA and gate
   let reviewInfo = ''

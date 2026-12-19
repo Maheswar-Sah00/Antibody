@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import {git} from '../src/live/tools.ts'
 import { mkdirSync, existsSync, writeFileSync } from 'node:fs';
 
 const cases = [
@@ -329,18 +329,18 @@ import transform from './csv.js';
 ${testCode}
 `);
   
-  execFileSync('git', ['init'], { cwd: labDir, stdio: 'pipe' });
-  execFileSync('git', ['config', 'user.email', 'test@local.invalid'], { cwd: labDir, stdio: 'pipe' });
-  execFileSync('git', ['config', 'user.name', 'Test'], { cwd: labDir, stdio: 'pipe' });
-  execFileSync('git', ['add', '.'], { cwd: labDir, stdio: 'pipe' });
-  execFileSync('git', ['commit', '-m', 'parent'], { cwd: labDir, stdio: 'pipe' });
+  git(labDir, 'init')
+  git(labDir, 'config', 'user.email', 'test@local.invalid')
+  git(labDir, 'config', 'user.name', 'Test')
+  git(labDir, 'add', '.')
+  git(labDir, 'commit', '-m', 'parent')
   
   writeFileSync(`${labDir}/csv.js`, `export default function transform(x) {
   return ${c.csv};
 }`);
   
-  execFileSync('git', ['add', 'csv.js'], { cwd: labDir, stdio: 'pipe' });
-  execFileSync('git', ['commit', '-m', c.name], { cwd: labDir, stdio: 'pipe' });
+  git(labDir, 'add', 'csv.js')
+  git(labDir, 'commit', '-m', c.name)
   
   writeFileSync(`runs/lab/${i}.json`, JSON.stringify({
     repo: labDir,

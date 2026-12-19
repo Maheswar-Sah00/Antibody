@@ -1,3 +1,4 @@
+import {shiftPath} from './shift-path.mjs'
 import {readdirSync} from 'node:fs'
 import {existsSync, readFileSync} from 'node:fs'
 import {join} from 'node:path'
@@ -17,12 +18,12 @@ function loadLines(p) {
 function validUtc(v) {
   if (typeof v !== 'string' && typeof v !== 'number') return null
   const d = new Date(v)
-  if (isNaN(d.getTime())) return null
+  if (Number.isNaN(d.getTime())) return null
   return d.toISOString()
 }
 
 function validNum(v) {
-  if (typeof v === 'number' && isFinite(v)) return v
+  if (typeof v === 'number' && Number.isFinite(v)) return v
   return null
 }
 
@@ -43,7 +44,7 @@ if (!shiftUuid || !UUID_RE.test(shiftUuid)) {
   process.exit(1)
 }
 
-const shiftDir = join('runs', 'shift-v2', shiftUuid)
+const shiftDir = shiftPath(process.argv[2])
 const statusPath = join(shiftDir, 'status.json')
 const eventsPath = join(shiftDir, 'events.jsonl')
 
