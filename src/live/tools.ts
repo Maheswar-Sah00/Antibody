@@ -71,13 +71,15 @@ export function probe(dir:string,file:string,code:string,test:string,witness:str
  materialize(dir,file,code)
  materialize(dir,test,witness)
  put(dir,'package.json','{"type":"module"}')
- const p=command('docker',['run','--rm','--network=none','--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--user=1000:1000','--pids-limit=64','--memory=384m','--cpus=1','--mount','type=bind,source='+resolve(dir)+',target=/trial,readonly','-w','/trial','node:22-alpine','node','--test','--test-reporter=tap','--test-timeout=15000',...group(test,true).map(t=>'./'+t)],dir)
+ const ava=test==='test.js'&&/from ['"]ava['"]/.test(witness)
+ const runner=ava?['--tmpfs','/work:uid=1000,gid=1000,size=32m','--tmpfs','/tmp:size=32m','--tmpfs','/opt/runner/node_modules/.cache:uid=1000,gid=1000,size=32m','antibody-ava:6']:['-w','/trial','node:22-alpine','node','--test','--test-reporter=tap','--test-timeout=15000',...group(test,true).map(t=>'./'+t)]
+ const p=command('docker',['run','--rm','--network=none','--read-only','--cap-drop=ALL','--security-opt=no-new-privileges','--user=1000:1000','--pids-limit=64','--memory=384m','--cpus=1','--mount','type=bind,source='+resolve(dir)+',target=/trial,readonly',...runner],dir)
  const output=p.stdout+'\n'+p.stderr
  writeFileSync(join(dir,'result.tap'),output)
  const failures=[...output.matchAll(/^not ok \d+ - (.+)$/gm)].map(m=>m[1].trim())
  const count=Number(output.match(/^# tests (\d+)/m)?.[1]??0)
- const pass=p.status===0 && count>0 && /^# fail 0$/m.test(output) && /^# skipped 0$/m.test(output)
- const assertion=p.status===1 && failures.length>0 && /ERR_ASSERTION/.test(output) && !/SyntaxError|ReferenceError|ERR_MODULE_NOT_FOUND|timed out|TypeError/.test(output)
+ const pass=p.status===0 && count>0 && (ava?Number(output.match(/^# pass (\d+)/m)?.[1])===count:/^# fail 0$/m.test(output) && /^# skipped 0$/m.test(output))
+ const assertion=p.status===1 && failures.length>0 && (ava?(output.match(/name: AssertionError/g)??[]).length===failures.length:/ERR_ASSERTION/.test(output)) && !/SyntaxError|ReferenceError|ERR_MODULE_NOT_FOUND|timed out|TypeError/.test(output)
  if(!pass&&!assertion)throw Error('Invalid test run at '+dir+' '+output.slice(-350))
  return {pass,count,failures,witness:hash(witness),source:hash(code)}
 }

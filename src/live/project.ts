@@ -25,5 +25,5 @@ const sha=revision(folder,'HEAD')
 console.log(out,sha)
 const result=await scan(folder,'antibody-local-engine',sha)
 json(join(out,'sonar.json'),result)
-console.log(result.url,result.gate,'open issues:',result.total)
+console.log(result.gate==='OK'?'Gate passed':'Gate blocked','open issues:',Number(result.total))
 if(result.gate!=='OK')process.exitCode=1

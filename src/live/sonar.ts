@@ -9,7 +9,13 @@ export async function scan(dir:string,key:string,sha:string){
  const token=process.env.LOCAL_SONAR_TOKEN
  if(!token)throw Error('Local SonarQube token missing')
  const api=async (path:string)=>{
-   const request=()=>fetch(host+'/api/'+path,{headers:{Authorization:'Bearer '+token,Connection:'close'},signal:AbortSignal.timeout(15000),redirect:'error'})
+   const [route,query]=path.split('?')
+   const endpoints=new Map(['ce/component','ce/task','project_analyses/search','qualitygates/project_status','issues/search'].map(name=>[name,host+'/api/'+name]))
+   const base=endpoints.get(route)
+   if(!base)throw Error('Unrecognized SonarQube route')
+   const url=new URL(base)
+   url.search=new URLSearchParams(query).toString()
+   const request=()=>fetch(url.href,{headers:{Authorization:'Bearer '+token,Connection:'close'},signal:AbortSignal.timeout(15000),redirect:'error'})
    const res=await request().catch(async()=>{await delay(800);return request()})
    if(!res.ok)throw Error('SonarQube '+path.split('?')[0]+' HTTP '+res.status)
    return await res.json() as any

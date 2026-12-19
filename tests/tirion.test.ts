@@ -1,7 +1,8 @@
+import test from 'node:test'
 import { strict as assert } from 'node:assert'
 import { before, after, jsonExport } from '../fixtures/exports.ts'
 
-// Test data
+test('Tirion regression assertions',()=>{
 const allNumbers = [1, 2, 3, 4, 5]
 const emptySelection: number[] = []
 const nonEmptySelection = [2, 4]
@@ -29,3 +30,5 @@ console.log('✓ jsonExport tests passed')
 
 console.log('\n✓ All tests passed')
 
+ 
+})
