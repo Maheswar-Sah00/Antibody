@@ -33,7 +33,7 @@ function validSha(v) {
 }
 
 const STAGE_NAMES = new Set(['history', 'investigate', 'propose1', 'evaluate1', 'propose2', 'evaluate2', 'review', 'historian', 'investigator', 'join'])
-const VERDICTS = new Set(['REVIEW_READY', 'REJECTED','UNVERIFIED', 'NOT_REPRODUCED', 'INCONCLUSIVE', 'UNSTABLE', 'HISTORICAL_ONLY', 'NO_CANDIDATE', 'ANALYSIS_INCOMPLETE'])
+const VERDICTS = new Set(['REPRODUCED','REVIEW_READY', 'REJECTED','UNVERIFIED', 'NOT_REPRODUCED', 'INCONCLUSIVE', 'UNSTABLE', 'HISTORICAL_ONLY', 'NO_CANDIDATE', 'ANALYSIS_INCOMPLETE'])
 const EVENT_KINDS = new Set(['started', 'finished', 'error'])
 const TASK_STATES = new Set(['success', 'failure'])
 const CLASSIFICATIONS = new Set(['CLEAN', 'CONFIRMED', 'INCONCLUSIVE'])

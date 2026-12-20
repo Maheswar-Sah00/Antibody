@@ -1,0 +1,44 @@
+name: Antibody unattended regression shift
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: antibody-shift
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 280
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        segment: [1, 2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.x'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: git clone --quiet --no-checkout https://github.com/sindresorhus/pretty-ms.git runs/targets/pretty-ms
+      - run: git -C runs/targets/pretty-ms update-ref --no-deref HEAD "$(node -p "require('./examples/plan-v2.json').find(x=>x.label.startsWith('Historical test')).args[4]")"
+      - run: docker pull node:22-alpine
+      - run: docker build -t antibody-ava:6 legacy
+      - run: node scripts/build-cases.mjs
+      - name: Replay pinned regressions and check sibling contracts
+        env:
+          ANTIBODY_CHECK_ONLY: '1'
+          SEGMENT: ${{ matrix.segment }}
+        run: node scripts/shift-v2.mjs examples/plan-v2.json --hosted
+      - name: Print only allowlisted measurements
+        if: always()
+        run: |
+          for path in runs/shift-v2/*; do
+            if test -d "$path"; then
+              node scripts/audit.mjs "$(basename "$path")" | node -e 'const r=JSON.parse(require("node:fs").readFileSync(0,"utf8"));for(const t of r.tasks) console.log("AB_JOB",JSON.stringify(t));console.log("AB_WINDOW",JSON.stringify({...r,tasks:undefined,heartbeatUtc:undefined}));for(const h of r.heartbeatUtc) console.log("AB_BEAT",h)'
+            fi
+          done

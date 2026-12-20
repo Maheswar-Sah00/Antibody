@@ -32,6 +32,7 @@ if(resumeUuid && !/^[a-f0-9-]{36}$/.test(resumeUuid)) {
 // Read and parse case JSON
 const caseJsonContent = readFileSync(caseJsonPath, 'utf8')
 const caseData = JSON.parse(caseJsonContent)
+if(process.env.ANTIBODY_CHECK_ONLY==='1')caseData.repair=false
 
 // Validate required fields
 const required = ['repo', 'fix', 'target', 'file', 'test', 'siblings', 'repair']

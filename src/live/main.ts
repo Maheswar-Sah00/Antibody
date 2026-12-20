@@ -66,6 +66,7 @@ function investigate(){
  return {checks,stable,reproduced,current,head,native,related:related(repo,fixed,target,group(file)[0])}
 }
 function propose(n:number){
+ if(process.env.ANTIBODY_CHECK_ONLY==='1')return {skipped:true}
  const prior=n===2?fetchResult('evaluate1'):null
  if(!fetchResult('investigate').reproduced||prior?.accepted)return {skipped:true}
  const attempt=path('attempt'+n)
@@ -112,7 +113,7 @@ function review(){
  const attempts=[1,2].map(n=>({n,proposal:fetchResult('propose'+n),evaluation:fetchResult('evaluate'+n)})).filter(a=>!a.proposal.skipped)
  const best=attempts.at(-1)
  const v=best?.evaluation
- const state=verdict({parentFailed:!h.before.pass,fixedPassed:h.after.pass&&i.stable&&(i.checks.pass||i.reproduced),targetFailed:i.reproduced,candidatePassed:v?.run?.pass===true,testsFrozen:v?.run?.witness===h.after.witness,gate:v?.accepted?v.sonar.gate:'BLOCKED',sha:best?.proposal.sha,analyzed:v?.sonar?.analyzed})
+ const state=process.env.ANTIBODY_CHECK_ONLY==='1'&&i.reproduced?'REPRODUCED':verdict({parentFailed:!h.before.pass,fixedPassed:h.after.pass&&i.stable&&(i.checks.pass||i.reproduced),targetFailed:i.reproduced,candidatePassed:v?.run?.pass===true,testsFrozen:v?.run?.witness===h.after.witness,gate:v?.accepted?v.sonar.gate:'BLOCKED',sha:best?.proposal.sha,analyzed:v?.sonar?.analyzed})
  const report={id,config:cfg,state,history:h,investigation:i,attempts}
  if(state==='REVIEW_READY'&&best){
   const attempt=path('attempt'+best.n)

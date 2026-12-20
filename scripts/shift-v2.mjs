@@ -49,7 +49,10 @@ for (const entry of plan) {
 }
 
 // In smoke mode, run only the first task
-const tasks = smoke ? [plan[0]] : plan
+const hosted=args.includes('--hosted')
+const segment=Number(process.env.SEGMENT)
+if(hosted&&(![1,2].includes(segment)||process.env.ANTIBODY_CHECK_ONLY!=='1'))throw Error('Hosted shifts require a valid read-only segment')
+const tasks = smoke ? [plan[0]] : hosted ? (segment===1?plan.slice(0,22):plan.slice(22)) : plan
 
 // Setup shift directory and logging
 const shiftId = randomUUID()
@@ -100,7 +103,7 @@ emit('shift_started', {id: shiftId, tasks: tasks.length, smoke})
 // Timing configuration
 const HEARTBEAT_INTERVAL = 30000 // 30 seconds
 const MIN_SHIFT_DURATION = 25200000 // 7 hours
-const CADENCE = 600000 // 10 minutes between task starts
+const CADENCE = hosted ? 620000 : 600000 // 10 minutes between task starts
 const TASK_TIMEOUT = 900000 // 15 minutes per task
 const SUSPENSION_THRESHOLD = 100000 // 100 seconds gap to trigger suspension alert
 const EXTENSION_CADENCE = 600000 // 10 minutes for git ls-remote extension
@@ -241,7 +244,7 @@ try {
     writeFileSync(statusFile, JSON.stringify(status, null, 2))
     
     // For last stage: extend with git ls-remote every 10 minutes after schedule
-    if (isLastTask && !smoke) {
+    if (isLastTask && !smoke && !hosted) {
       const timeSinceContinuous = Date.now() - continuousCoveragePeriod
       if (timeSinceContinuous < MIN_SHIFT_DURATION) {
         let lastExtensionTime = taskStartTime
