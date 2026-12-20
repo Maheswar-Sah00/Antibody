@@ -1,0 +1,3748 @@
+{
+  "workflow": "https://github.com/Maheswar-Sah00/Antibody/actions/runs/50595263440",
+  "mode": "Two sequential hosted jobs, no model calls",
+  "summary": {
+    "ms": 25467302,
+    "active": 298522,
+    "gap": 33284,
+    "beatGap": 88046,
+    "counts": {
+      "SEEDED": 12,
+      "REPRODUCED": 2,
+      "NOT_REPRODUCED": 1,
+      "INCONCLUSIVE": 28
+    },
+    "confirmed": 12,
+    "controls": 12,
+    "inconclusiveSiblings": 0
+  },
+  "sections": [
+    {
+      "job": "156117790604",
+      "window": {
+        "shiftId": "ccaa3b9f-25a2-4221-a833-258daaa2a491",
+        "smoke": false,
+        "startUtc": "2026-12-20T07:14:22.875Z",
+        "endUtc": "2026-12-20T10:51:26.882Z",
+        "elapsedMs": 13024007,
+        "activeSumMs": 112840,
+        "largestGapMs": 30032,
+        "largestGapStartUtc": "2026-12-20T09:30:28.658Z",
+        "largestGapEndUtc": "2026-12-20T09:30:58.690Z",
+        "heartbeatCount": 433,
+        "suspensionCount": 0,
+        "taskCount": 22,
+        "completedCount": 22,
+        "successCount": 22,
+        "sevenHourCompleteUninterrupted": false
+      },
+      "tasks": [
+        {
+          "taskIndex": 0,
+          "state": "success",
+          "durationMs": 4224,
+          "startUtc": "2026-12-20T07:14:22.876Z",
+          "endUtc": "2026-12-20T07:14:27.100Z",
+          "exit": 0,
+          "evidenceId": "0db42760-052b-4ba1-9484-26b4d8f6a44a",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "56416fff899e7bf9e5757e99bae6a4619c7a6959",
+            "fix": "56416fff899e7bf9e5757e99bae6a4619c7a6959",
+            "id": "0db42760-052b-4ba1-9484-26b4d8f6a44a",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T07:14:24.083Z",
+                "finished": "2026-12-20T07:14:25.595Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T07:14:25.049Z",
+                "finished": "2026-12-20T07:14:25.595Z"
+              },
+              "join": {
+                "started": "2026-12-20T07:14:25.597Z",
+                "finished": "2026-12-20T07:14:27.073Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T07:14:25.597Z",
+                "finished": "2026-12-20T07:14:26.331Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T07:14:26.331Z",
+                "finished": "2026-12-20T07:14:27.073Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 1,
+          "state": "success",
+          "durationMs": 7395,
+          "startUtc": "2026-12-20T07:24:42.896Z",
+          "endUtc": "2026-12-20T07:24:50.291Z",
+          "exit": 0,
+          "evidenceId": "fe59f521-5917-40b8-9eab-97113ddf9099",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+            "fix": "c501a70c1954ca23b0d5407b081e72e6da90ca6f",
+            "id": "fe59f521-5917-40b8-9eab-97113ddf9099",
+            "historical": true,
+            "verdict": "REPRODUCED",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 58,
+            "testsAfter": 58,
+            "targetTestCount": 58,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T07:24:44.215Z",
+                "finished": "2026-12-20T07:24:46.291Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T07:24:46.293Z",
+                "finished": "2026-12-20T07:24:50.259Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T07:24:50.260Z",
+                "finished": "2026-12-20T07:24:50.260Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T07:24:50.261Z",
+                "finished": "2026-12-20T07:24:50.262Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T07:24:50.263Z",
+                "finished": "2026-12-20T07:24:50.263Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T07:24:50.265Z",
+                "finished": "2026-12-20T07:24:50.265Z"
+              },
+              "review": {
+                "started": "2026-12-20T07:24:50.266Z",
+                "finished": "2026-12-20T07:24:50.266Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 2,
+          "state": "success",
+          "durationMs": 6790,
+          "startUtc": "2026-12-20T07:35:02.886Z",
+          "endUtc": "2026-12-20T07:35:09.676Z",
+          "exit": 0,
+          "evidenceId": "575b244b-7746-4575-8a48-63d34fb6b20b",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "c501a70c1954ca23b0d5407b081e72e6da90ca6f",
+            "fix": "c77bbd0026de7e4b996930640da5585ff9d0a0fe",
+            "id": "575b244b-7746-4575-8a48-63d34fb6b20b",
+            "historical": true,
+            "verdict": "REPRODUCED",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 59,
+            "testsAfter": 59,
+            "targetTestCount": 59,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T07:35:04.088Z",
+                "finished": "2026-12-20T07:35:05.885Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T07:35:05.887Z",
+                "finished": "2026-12-20T07:35:09.643Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T07:35:09.644Z",
+                "finished": "2026-12-20T07:35:09.644Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T07:35:09.645Z",
+                "finished": "2026-12-20T07:35:09.646Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T07:35:09.647Z",
+                "finished": "2026-12-20T07:35:09.647Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T07:35:09.649Z",
+                "finished": "2026-12-20T07:35:09.649Z"
+              },
+              "review": {
+                "started": "2026-12-20T07:35:09.650Z",
+                "finished": "2026-12-20T07:35:09.650Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 3,
+          "state": "success",
+          "durationMs": 3625,
+          "startUtc": "2026-12-20T07:45:22.905Z",
+          "endUtc": "2026-12-20T07:45:26.530Z",
+          "exit": 0,
+          "evidenceId": "cf35d2d3-7132-4d8c-95b1-46bc4a7b58ea",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "c8b1d063a4847b2901e7fe0f39a1cdf484adc4e2",
+            "fix": "c8b1d063a4847b2901e7fe0f39a1cdf484adc4e2",
+            "id": "cf35d2d3-7132-4d8c-95b1-46bc4a7b58ea",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T07:45:24.094Z",
+                "finished": "2026-12-20T07:45:25.081Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T07:45:24.578Z",
+                "finished": "2026-12-20T07:45:25.081Z"
+              },
+              "join": {
+                "started": "2026-12-20T07:45:25.083Z",
+                "finished": "2026-12-20T07:45:26.502Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T07:45:25.083Z",
+                "finished": "2026-12-20T07:45:25.791Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T07:45:25.791Z",
+                "finished": "2026-12-20T07:45:26.502Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 4,
+          "state": "success",
+          "durationMs": 5962,
+          "startUtc": "2026-12-20T07:55:42.894Z",
+          "endUtc": "2026-12-20T07:55:48.856Z",
+          "exit": 0,
+          "evidenceId": "52cd719f-ad0c-480f-833e-6b361559cb4a",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "c77bbd0026de7e4b996930640da5585ff9d0a0fe",
+            "id": "52cd719f-ad0c-480f-833e-6b361559cb4a",
+            "historical": true,
+            "verdict": "NOT_REPRODUCED",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 59,
+            "testsAfter": 59,
+            "targetTestCount": 59,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T07:55:44.084Z",
+                "finished": "2026-12-20T07:55:45.914Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T07:55:45.921Z",
+                "finished": "2026-12-20T07:55:48.824Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T07:55:48.825Z",
+                "finished": "2026-12-20T07:55:48.825Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T07:55:48.827Z",
+                "finished": "2026-12-20T07:55:48.827Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T07:55:48.828Z",
+                "finished": "2026-12-20T07:55:48.828Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T07:55:48.830Z",
+                "finished": "2026-12-20T07:55:48.830Z"
+              },
+              "review": {
+                "started": "2026-12-20T07:55:48.831Z",
+                "finished": "2026-12-20T07:55:48.832Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 5,
+          "state": "success",
+          "durationMs": 5709,
+          "startUtc": "2026-12-20T08:06:02.884Z",
+          "endUtc": "2026-12-20T08:06:08.593Z",
+          "exit": 0,
+          "evidenceId": "646723d9-d8a4-4d13-bdcf-712ae6fadf46",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "c501a70c1954ca23b0d5407b081e72e6da90ca6f",
+            "id": "646723d9-d8a4-4d13-bdcf-712ae6fadf46",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 58,
+            "testsAfter": 58,
+            "targetTestCount": 58,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T08:06:04.063Z",
+                "finished": "2026-12-20T08:06:05.867Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T08:06:05.869Z",
+                "finished": "2026-12-20T08:06:08.559Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T08:06:08.560Z",
+                "finished": "2026-12-20T08:06:08.561Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T08:06:08.562Z",
+                "finished": "2026-12-20T08:06:08.562Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T08:06:08.563Z",
+                "finished": "2026-12-20T08:06:08.563Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T08:06:08.565Z",
+                "finished": "2026-12-20T08:06:08.565Z"
+              },
+              "review": {
+                "started": "2026-12-20T08:06:08.566Z",
+                "finished": "2026-12-20T08:06:08.567Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 6,
+          "state": "success",
+          "durationMs": 3850,
+          "startUtc": "2026-12-20T08:16:22.903Z",
+          "endUtc": "2026-12-20T08:16:26.753Z",
+          "exit": 0,
+          "evidenceId": "1747ae15-e6b7-4bee-be96-141ba6405bc2",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "3b88f81ac0a0e6654d39ddfdc0e93687ef0fbae5",
+            "fix": "3b88f81ac0a0e6654d39ddfdc0e93687ef0fbae5",
+            "id": "1747ae15-e6b7-4bee-be96-141ba6405bc2",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T08:16:24.137Z",
+                "finished": "2026-12-20T08:16:25.182Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T08:16:24.645Z",
+                "finished": "2026-12-20T08:16:25.182Z"
+              },
+              "join": {
+                "started": "2026-12-20T08:16:25.184Z",
+                "finished": "2026-12-20T08:16:26.717Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T08:16:25.184Z",
+                "finished": "2026-12-20T08:16:25.920Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T08:16:25.920Z",
+                "finished": "2026-12-20T08:16:26.717Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 7,
+          "state": "success",
+          "durationMs": 6243,
+          "startUtc": "2026-12-20T08:26:42.883Z",
+          "endUtc": "2026-12-20T08:26:49.126Z",
+          "exit": 0,
+          "evidenceId": "5fad1858-42c7-4dd7-bf21-005c8cbf3ee7",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+            "id": "5fad1858-42c7-4dd7-bf21-005c8cbf3ee7",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 57,
+            "testsAfter": 57,
+            "targetTestCount": 57,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T08:26:44.041Z",
+                "finished": "2026-12-20T08:26:45.941Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T08:26:45.943Z",
+                "finished": "2026-12-20T08:26:49.090Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T08:26:49.092Z",
+                "finished": "2026-12-20T08:26:49.092Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T08:26:49.093Z",
+                "finished": "2026-12-20T08:26:49.093Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T08:26:49.095Z",
+                "finished": "2026-12-20T08:26:49.095Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T08:26:49.097Z",
+                "finished": "2026-12-20T08:26:49.097Z"
+              },
+              "review": {
+                "started": "2026-12-20T08:26:49.099Z",
+                "finished": "2026-12-20T08:26:49.100Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 8,
+          "state": "success",
+          "durationMs": 5661,
+          "startUtc": "2026-12-20T08:37:02.883Z",
+          "endUtc": "2026-12-20T08:37:08.544Z",
+          "exit": 0,
+          "evidenceId": "36920c6c-1289-49e1-a252-1cdd597ca28b",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "c1f30cbd9a710e7e667bf4d3079232c8efc72e61",
+            "id": "36920c6c-1289-49e1-a252-1cdd597ca28b",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 54,
+            "testsAfter": 54,
+            "targetTestCount": 54,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T08:37:04.088Z",
+                "finished": "2026-12-20T08:37:05.820Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T08:37:05.827Z",
+                "finished": "2026-12-20T08:37:08.511Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T08:37:08.512Z",
+                "finished": "2026-12-20T08:37:08.513Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T08:37:08.514Z",
+                "finished": "2026-12-20T08:37:08.514Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T08:37:08.515Z",
+                "finished": "2026-12-20T08:37:08.515Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T08:37:08.517Z",
+                "finished": "2026-12-20T08:37:08.517Z"
+              },
+              "review": {
+                "started": "2026-12-20T08:37:08.519Z",
+                "finished": "2026-12-20T08:37:08.519Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 9,
+          "state": "success",
+          "durationMs": 4132,
+          "startUtc": "2026-12-20T08:47:22.898Z",
+          "endUtc": "2026-12-20T08:47:27.030Z",
+          "exit": 0,
+          "evidenceId": "123da27f-9109-4599-8e8e-2fcae52abe1e",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "feeedd5345c6040484224107cc37950b9cdd6a2d",
+            "fix": "feeedd5345c6040484224107cc37950b9cdd6a2d",
+            "id": "123da27f-9109-4599-8e8e-2fcae52abe1e",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T08:47:24.241Z",
+                "finished": "2026-12-20T08:47:25.369Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T08:47:24.792Z",
+                "finished": "2026-12-20T08:47:25.369Z"
+              },
+              "join": {
+                "started": "2026-12-20T08:47:25.371Z",
+                "finished": "2026-12-20T08:47:26.993Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T08:47:25.371Z",
+                "finished": "2026-12-20T08:47:26.174Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T08:47:26.174Z",
+                "finished": "2026-12-20T08:47:26.993Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 10,
+          "state": "success",
+          "durationMs": 6173,
+          "startUtc": "2026-12-20T08:57:42.892Z",
+          "endUtc": "2026-12-20T08:57:49.065Z",
+          "exit": 0,
+          "evidenceId": "5506c652-e16d-44bf-a5ee-19fe747129e0",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "fa0e8016bbf8c8dbebe0ee684ddf36c83953cbd9",
+            "id": "5506c652-e16d-44bf-a5ee-19fe747129e0",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 47,
+            "testsAfter": 47,
+            "targetTestCount": 47,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T08:57:44.154Z",
+                "finished": "2026-12-20T08:57:46.125Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T08:57:46.128Z",
+                "finished": "2026-12-20T08:57:49.031Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T08:57:49.032Z",
+                "finished": "2026-12-20T08:57:49.033Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T08:57:49.034Z",
+                "finished": "2026-12-20T08:57:49.034Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T08:57:49.035Z",
+                "finished": "2026-12-20T08:57:49.035Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T08:57:49.038Z",
+                "finished": "2026-12-20T08:57:49.038Z"
+              },
+              "review": {
+                "started": "2026-12-20T08:57:49.039Z",
+                "finished": "2026-12-20T08:57:49.040Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 11,
+          "state": "success",
+          "durationMs": 5812,
+          "startUtc": "2026-12-20T09:08:02.881Z",
+          "endUtc": "2026-12-20T09:08:08.693Z",
+          "exit": 0,
+          "evidenceId": "66b7ef82-d198-4ce5-ad92-d58149ed21de",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "8b2dff2f62d50aed246073f0472369532a9c8cf8",
+            "id": "66b7ef82-d198-4ce5-ad92-d58149ed21de",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 46,
+            "testsAfter": 46,
+            "targetTestCount": 46,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T09:08:04.070Z",
+                "finished": "2026-12-20T09:08:05.867Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T09:08:05.869Z",
+                "finished": "2026-12-20T09:08:08.660Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T09:08:08.661Z",
+                "finished": "2026-12-20T09:08:08.661Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T09:08:08.663Z",
+                "finished": "2026-12-20T09:08:08.663Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T09:08:08.664Z",
+                "finished": "2026-12-20T09:08:08.664Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T09:08:08.666Z",
+                "finished": "2026-12-20T09:08:08.666Z"
+              },
+              "review": {
+                "started": "2026-12-20T09:08:08.667Z",
+                "finished": "2026-12-20T09:08:08.668Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 12,
+          "state": "success",
+          "durationMs": 3673,
+          "startUtc": "2026-12-20T09:18:22.899Z",
+          "endUtc": "2026-12-20T09:18:26.572Z",
+          "exit": 0,
+          "evidenceId": "6f9209c1-631a-4657-a79c-91d7afc0f670",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "43954fdd0d85a45ea59cd4bde785aaa3de98d641",
+            "fix": "43954fdd0d85a45ea59cd4bde785aaa3de98d641",
+            "id": "6f9209c1-631a-4657-a79c-91d7afc0f670",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T09:18:24.073Z",
+                "finished": "2026-12-20T09:18:25.094Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T09:18:24.591Z",
+                "finished": "2026-12-20T09:18:25.094Z"
+              },
+              "join": {
+                "started": "2026-12-20T09:18:25.096Z",
+                "finished": "2026-12-20T09:18:26.543Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T09:18:25.096Z",
+                "finished": "2026-12-20T09:18:25.815Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T09:18:25.820Z",
+                "finished": "2026-12-20T09:18:26.542Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 13,
+          "state": "success",
+          "durationMs": 5936,
+          "startUtc": "2026-12-20T09:28:42.891Z",
+          "endUtc": "2026-12-20T09:28:48.827Z",
+          "exit": 0,
+          "evidenceId": "201960b2-cecb-4361-96e8-39f22178fbec",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "ebfe42ebe4830aa86fa978cdca208d50a1fe71a7",
+            "id": "201960b2-cecb-4361-96e8-39f22178fbec",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 44,
+            "testsAfter": 44,
+            "targetTestCount": 44,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T09:28:44.086Z",
+                "finished": "2026-12-20T09:28:45.881Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T09:28:45.883Z",
+                "finished": "2026-12-20T09:28:48.794Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T09:28:48.795Z",
+                "finished": "2026-12-20T09:28:48.796Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T09:28:48.797Z",
+                "finished": "2026-12-20T09:28:48.797Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T09:28:48.798Z",
+                "finished": "2026-12-20T09:28:48.798Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T09:28:48.800Z",
+                "finished": "2026-12-20T09:28:48.800Z"
+              },
+              "review": {
+                "started": "2026-12-20T09:28:48.801Z",
+                "finished": "2026-12-20T09:28:48.802Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 14,
+          "state": "success",
+          "durationMs": 5234,
+          "startUtc": "2026-12-20T09:39:02.880Z",
+          "endUtc": "2026-12-20T09:39:08.114Z",
+          "exit": 0,
+          "evidenceId": "3d8581bb-fe18-436d-afbc-e9e076160e08",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "a7dc168b395e5cb96b994eb7b67e8c77d0ed3b45",
+            "id": "3d8581bb-fe18-436d-afbc-e9e076160e08",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 39,
+            "testsAfter": 39,
+            "targetTestCount": 39,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T09:39:04.154Z",
+                "finished": "2026-12-20T09:39:05.628Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T09:39:05.630Z",
+                "finished": "2026-12-20T09:39:08.080Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T09:39:08.081Z",
+                "finished": "2026-12-20T09:39:08.082Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T09:39:08.083Z",
+                "finished": "2026-12-20T09:39:08.083Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T09:39:08.084Z",
+                "finished": "2026-12-20T09:39:08.084Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T09:39:08.086Z",
+                "finished": "2026-12-20T09:39:08.087Z"
+              },
+              "review": {
+                "started": "2026-12-20T09:39:08.088Z",
+                "finished": "2026-12-20T09:39:08.088Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 15,
+          "state": "success",
+          "durationMs": 3455,
+          "startUtc": "2026-12-20T09:49:22.899Z",
+          "endUtc": "2026-12-20T09:49:26.354Z",
+          "exit": 0,
+          "evidenceId": "19f357cd-ad59-43f6-a3e8-cac2458ee197",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "e4fba57d2e9f0d46695f9e87b6b628ce30dc6181",
+            "fix": "e4fba57d2e9f0d46695f9e87b6b628ce30dc6181",
+            "id": "19f357cd-ad59-43f6-a3e8-cac2458ee197",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T09:49:24.040Z",
+                "finished": "2026-12-20T09:49:24.978Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T09:49:24.506Z",
+                "finished": "2026-12-20T09:49:24.978Z"
+              },
+              "join": {
+                "started": "2026-12-20T09:49:24.980Z",
+                "finished": "2026-12-20T09:49:26.321Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T09:49:24.980Z",
+                "finished": "2026-12-20T09:49:25.645Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T09:49:25.645Z",
+                "finished": "2026-12-20T09:49:26.321Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 16,
+          "state": "success",
+          "durationMs": 5124,
+          "startUtc": "2026-12-20T09:59:42.889Z",
+          "endUtc": "2026-12-20T09:59:48.013Z",
+          "exit": 0,
+          "evidenceId": "330b9c9e-61e9-4655-8703-8b9211434a57",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "618aae9170a45f107dda83e16212e0f8d258a44e",
+            "id": "330b9c9e-61e9-4655-8703-8b9211434a57",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 39,
+            "testsAfter": 39,
+            "targetTestCount": 39,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T09:59:44.111Z",
+                "finished": "2026-12-20T09:59:45.529Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T09:59:45.531Z",
+                "finished": "2026-12-20T09:59:47.979Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T09:59:47.981Z",
+                "finished": "2026-12-20T09:59:47.981Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T09:59:47.982Z",
+                "finished": "2026-12-20T09:59:47.982Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T09:59:47.984Z",
+                "finished": "2026-12-20T09:59:47.984Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T09:59:47.986Z",
+                "finished": "2026-12-20T09:59:47.986Z"
+              },
+              "review": {
+                "started": "2026-12-20T09:59:47.987Z",
+                "finished": "2026-12-20T09:59:47.988Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 17,
+          "state": "success",
+          "durationMs": 5405,
+          "startUtc": "2026-12-20T10:10:02.879Z",
+          "endUtc": "2026-12-20T10:10:08.284Z",
+          "exit": 0,
+          "evidenceId": "fcc259be-f50e-437f-ac82-9440ea51c412",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "1ce8d2d766663478a1a2c05a947595b007589db8",
+            "id": "fcc259be-f50e-437f-ac82-9440ea51c412",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 38,
+            "testsAfter": 38,
+            "targetTestCount": 38,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T10:10:04.151Z",
+                "finished": "2026-12-20T10:10:05.747Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T10:10:05.749Z",
+                "finished": "2026-12-20T10:10:08.245Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T10:10:08.247Z",
+                "finished": "2026-12-20T10:10:08.247Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T10:10:08.248Z",
+                "finished": "2026-12-20T10:10:08.249Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T10:10:08.250Z",
+                "finished": "2026-12-20T10:10:08.250Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T10:10:08.256Z",
+                "finished": "2026-12-20T10:10:08.256Z"
+              },
+              "review": {
+                "started": "2026-12-20T10:10:08.258Z",
+                "finished": "2026-12-20T10:10:08.258Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 18,
+          "state": "success",
+          "durationMs": 3875,
+          "startUtc": "2026-12-20T10:20:22.898Z",
+          "endUtc": "2026-12-20T10:20:26.773Z",
+          "exit": 0,
+          "evidenceId": "9c82c182-dbde-45db-a380-f135fb880bc8",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "9d42889f4cd56fb4e21106dd1c48dc699e4f42bb",
+            "fix": "9d42889f4cd56fb4e21106dd1c48dc699e4f42bb",
+            "id": "9c82c182-dbde-45db-a380-f135fb880bc8",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T10:20:24.219Z",
+                "finished": "2026-12-20T10:20:25.243Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T10:20:24.724Z",
+                "finished": "2026-12-20T10:20:25.243Z"
+              },
+              "join": {
+                "started": "2026-12-20T10:20:25.245Z",
+                "finished": "2026-12-20T10:20:26.745Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T10:20:25.245Z",
+                "finished": "2026-12-20T10:20:26.029Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T10:20:26.029Z",
+                "finished": "2026-12-20T10:20:26.744Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 19,
+          "state": "success",
+          "durationMs": 5479,
+          "startUtc": "2026-12-20T10:30:42.888Z",
+          "endUtc": "2026-12-20T10:30:48.367Z",
+          "exit": 0,
+          "evidenceId": "3d551e8e-acbe-4272-9abb-52f041df9b6d",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "7a2453ac3cfc2bfbeee908c44d4c68f4d1d75698",
+            "id": "3d551e8e-acbe-4272-9abb-52f041df9b6d",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 37,
+            "testsAfter": 37,
+            "targetTestCount": 37,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T10:30:44.158Z",
+                "finished": "2026-12-20T10:30:45.701Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T10:30:45.703Z",
+                "finished": "2026-12-20T10:30:48.331Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T10:30:48.332Z",
+                "finished": "2026-12-20T10:30:48.332Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T10:30:48.334Z",
+                "finished": "2026-12-20T10:30:48.334Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T10:30:48.335Z",
+                "finished": "2026-12-20T10:30:48.335Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T10:30:48.338Z",
+                "finished": "2026-12-20T10:30:48.338Z"
+              },
+              "review": {
+                "started": "2026-12-20T10:30:48.339Z",
+                "finished": "2026-12-20T10:30:48.339Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 20,
+          "state": "success",
+          "durationMs": 5099,
+          "startUtc": "2026-12-20T10:41:02.877Z",
+          "endUtc": "2026-12-20T10:41:07.976Z",
+          "exit": 0,
+          "evidenceId": "77570c97-0c10-40cb-b933-70e495caefaf",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "b8843362be7d0ad26aff07a3d9be6260bdeb8907",
+            "id": "77570c97-0c10-40cb-b933-70e495caefaf",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 36,
+            "testsAfter": 36,
+            "targetTestCount": 36,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T10:41:04.080Z",
+                "finished": "2026-12-20T10:41:05.500Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T10:41:05.502Z",
+                "finished": "2026-12-20T10:41:07.938Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T10:41:07.940Z",
+                "finished": "2026-12-20T10:41:07.940Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T10:41:07.941Z",
+                "finished": "2026-12-20T10:41:07.942Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T10:41:07.947Z",
+                "finished": "2026-12-20T10:41:07.947Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T10:41:07.949Z",
+                "finished": "2026-12-20T10:41:07.949Z"
+              },
+              "review": {
+                "started": "2026-12-20T10:41:07.950Z",
+                "finished": "2026-12-20T10:41:07.951Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 21,
+          "state": "success",
+          "durationMs": 3984,
+          "startUtc": "2026-12-20T10:51:22.897Z",
+          "endUtc": "2026-12-20T10:51:26.881Z",
+          "exit": 0,
+          "evidenceId": "a4e386fa-1495-4cd8-8525-f0cb14655dda",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "28759b18094af525f27631a3baafb66980795bbe",
+            "fix": "28759b18094af525f27631a3baafb66980795bbe",
+            "id": "a4e386fa-1495-4cd8-8525-f0cb14655dda",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T10:51:24.212Z",
+                "finished": "2026-12-20T10:51:25.285Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T10:51:24.735Z",
+                "finished": "2026-12-20T10:51:25.285Z"
+              },
+              "join": {
+                "started": "2026-12-20T10:51:25.287Z",
+                "finished": "2026-12-20T10:51:26.845Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T10:51:25.287Z",
+                "finished": "2026-12-20T10:51:26.061Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T10:51:26.061Z",
+                "finished": "2026-12-20T10:51:26.845Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        }
+      ],
+      "beats": [
+        "2026-12-20T07:14:52.891Z",
+        "2026-12-20T07:15:22.918Z",
+        "2026-12-20T07:15:52.932Z",
+        "2026-12-20T07:16:22.955Z",
+        "2026-12-20T07:16:52.979Z",
+        "2026-12-20T07:17:22.993Z",
+        "2026-12-20T07:17:53.019Z",
+        "2026-12-20T07:18:23.049Z",
+        "2026-12-20T07:18:53.080Z",
+        "2026-12-20T07:19:23.090Z",
+        "2026-12-20T07:19:53.120Z",
+        "2026-12-20T07:20:23.150Z",
+        "2026-12-20T07:20:53.153Z",
+        "2026-12-20T07:21:23.176Z",
+        "2026-12-20T07:21:53.206Z",
+        "2026-12-20T07:22:23.236Z",
+        "2026-12-20T07:22:53.267Z",
+        "2026-12-20T07:23:23.297Z",
+        "2026-12-20T07:23:53.328Z",
+        "2026-12-20T07:24:23.359Z",
+        "2026-12-20T07:24:53.363Z",
+        "2026-12-20T07:25:23.365Z",
+        "2026-12-20T07:25:53.394Z",
+        "2026-12-20T07:26:23.403Z",
+        "2026-12-20T07:26:53.433Z",
+        "2026-12-20T07:27:23.464Z",
+        "2026-12-20T07:27:53.495Z",
+        "2026-12-20T07:28:23.516Z",
+        "2026-12-20T07:28:53.546Z",
+        "2026-12-20T07:29:23.576Z",
+        "2026-12-20T07:29:53.607Z",
+        "2026-12-20T07:30:23.619Z",
+        "2026-12-20T07:30:53.643Z",
+        "2026-12-20T07:31:23.670Z",
+        "2026-12-20T07:31:53.691Z",
+        "2026-12-20T07:32:23.707Z",
+        "2026-12-20T07:32:53.738Z",
+        "2026-12-20T07:33:23.768Z",
+        "2026-12-20T07:33:53.771Z",
+        "2026-12-20T07:34:23.801Z",
+        "2026-12-20T07:34:53.827Z",
+        "2026-12-20T07:35:23.835Z",
+        "2026-12-20T07:35:53.865Z",
+        "2026-12-20T07:36:23.896Z",
+        "2026-12-20T07:36:53.899Z",
+        "2026-12-20T07:37:23.930Z",
+        "2026-12-20T07:37:53.960Z",
+        "2026-12-20T07:38:23.963Z",
+        "2026-12-20T07:38:53.976Z",
+        "2026-12-20T07:39:23.992Z",
+        "2026-12-20T07:39:54.007Z",
+        "2026-12-20T07:40:24.021Z",
+        "2026-12-20T07:40:54.036Z",
+        "2026-12-20T07:41:24.051Z",
+        "2026-12-20T07:41:54.066Z",
+        "2026-12-20T07:42:24.084Z",
+        "2026-12-20T07:42:54.115Z",
+        "2026-12-20T07:43:24.145Z",
+        "2026-12-20T07:43:54.175Z",
+        "2026-12-20T07:44:24.205Z",
+        "2026-12-20T07:44:54.235Z",
+        "2026-12-20T07:45:24.236Z",
+        "2026-12-20T07:45:54.250Z",
+        "2026-12-20T07:46:24.265Z",
+        "2026-12-20T07:46:54.280Z",
+        "2026-12-20T07:47:24.302Z",
+        "2026-12-20T07:47:54.332Z",
+        "2026-12-20T07:48:24.362Z",
+        "2026-12-20T07:48:54.393Z",
+        "2026-12-20T07:49:24.419Z",
+        "2026-12-20T07:49:54.437Z",
+        "2026-12-20T07:50:24.466Z",
+        "2026-12-20T07:50:54.481Z",
+        "2026-12-20T07:51:24.496Z",
+        "2026-12-20T07:51:54.511Z",
+        "2026-12-20T07:52:24.525Z",
+        "2026-12-20T07:52:54.540Z",
+        "2026-12-20T07:53:24.555Z",
+        "2026-12-20T07:53:54.577Z",
+        "2026-12-20T07:54:24.608Z",
+        "2026-12-20T07:54:54.638Z",
+        "2026-12-20T07:55:24.669Z",
+        "2026-12-20T07:55:54.676Z",
+        "2026-12-20T07:56:24.706Z",
+        "2026-12-20T07:56:54.737Z",
+        "2026-12-20T07:57:24.767Z",
+        "2026-12-20T07:57:54.797Z",
+        "2026-12-20T07:58:24.819Z",
+        "2026-12-20T07:58:54.827Z",
+        "2026-12-20T07:59:24.857Z",
+        "2026-12-20T07:59:54.883Z",
+        "2026-12-20T08:00:24.888Z",
+        "2026-12-20T08:00:54.918Z",
+        "2026-12-20T08:01:24.931Z",
+        "2026-12-20T08:01:54.962Z",
+        "2026-12-20T08:02:24.992Z",
+        "2026-12-20T08:02:55.022Z",
+        "2026-12-20T08:03:25.053Z",
+        "2026-12-20T08:03:55.084Z",
+        "2026-12-20T08:04:25.114Z",
+        "2026-12-20T08:04:55.117Z",
+        "2026-12-20T08:05:25.147Z",
+        "2026-12-20T08:05:55.152Z",
+        "2026-12-20T08:06:25.170Z",
+        "2026-12-20T08:06:55.201Z",
+        "2026-12-20T08:07:25.214Z",
+        "2026-12-20T08:07:55.245Z",
+        "2026-12-20T08:08:25.257Z",
+        "2026-12-20T08:08:55.288Z",
+        "2026-12-20T08:09:25.319Z",
+        "2026-12-20T08:09:55.349Z",
+        "2026-12-20T08:10:25.379Z",
+        "2026-12-20T08:10:55.409Z",
+        "2026-12-20T08:11:25.439Z",
+        "2026-12-20T08:11:55.459Z",
+        "2026-12-20T08:12:25.489Z",
+        "2026-12-20T08:12:55.491Z",
+        "2026-12-20T08:13:25.521Z",
+        "2026-12-20T08:13:55.523Z",
+        "2026-12-20T08:14:25.554Z",
+        "2026-12-20T08:14:55.584Z",
+        "2026-12-20T08:15:25.605Z",
+        "2026-12-20T08:15:55.612Z",
+        "2026-12-20T08:16:25.615Z",
+        "2026-12-20T08:16:55.644Z",
+        "2026-12-20T08:17:25.663Z",
+        "2026-12-20T08:17:55.677Z",
+        "2026-12-20T08:18:25.692Z",
+        "2026-12-20T08:18:55.707Z",
+        "2026-12-20T08:19:25.722Z",
+        "2026-12-20T08:19:55.736Z",
+        "2026-12-20T08:20:25.751Z",
+        "2026-12-20T08:20:55.766Z",
+        "2026-12-20T08:21:25.781Z",
+        "2026-12-20T08:21:55.795Z",
+        "2026-12-20T08:22:25.810Z",
+        "2026-12-20T08:22:55.825Z",
+        "2026-12-20T08:23:25.840Z",
+        "2026-12-20T08:23:55.854Z",
+        "2026-12-20T08:24:25.866Z",
+        "2026-12-20T08:24:55.884Z",
+        "2026-12-20T08:25:25.899Z",
+        "2026-12-20T08:25:55.923Z",
+        "2026-12-20T08:26:25.945Z",
+        "2026-12-20T08:26:55.952Z",
+        "2026-12-20T08:27:25.955Z",
+        "2026-12-20T08:27:55.986Z",
+        "2026-12-20T08:28:26.017Z",
+        "2026-12-20T08:28:56.047Z",
+        "2026-12-20T08:29:26.077Z",
+        "2026-12-20T08:29:56.091Z",
+        "2026-12-20T08:30:26.115Z",
+        "2026-12-20T08:30:56.145Z",
+        "2026-12-20T08:31:26.155Z",
+        "2026-12-20T08:31:56.163Z",
+        "2026-12-20T08:32:26.179Z",
+        "2026-12-20T08:32:56.209Z",
+        "2026-12-20T08:33:26.240Z",
+        "2026-12-20T08:33:56.270Z",
+        "2026-12-20T08:34:26.298Z",
+        "2026-12-20T08:34:56.312Z",
+        "2026-12-20T08:35:26.327Z",
+        "2026-12-20T08:35:56.342Z",
+        "2026-12-20T08:36:26.371Z",
+        "2026-12-20T08:36:56.388Z",
+        "2026-12-20T08:37:26.406Z",
+        "2026-12-20T08:37:56.436Z",
+        "2026-12-20T08:38:26.466Z",
+        "2026-12-20T08:38:56.497Z",
+        "2026-12-20T08:39:26.527Z",
+        "2026-12-20T08:39:56.558Z",
+        "2026-12-20T08:40:26.588Z",
+        "2026-12-20T08:40:56.618Z",
+        "2026-12-20T08:41:26.620Z",
+        "2026-12-20T08:41:56.650Z",
+        "2026-12-20T08:42:26.667Z",
+        "2026-12-20T08:42:56.681Z",
+        "2026-12-20T08:43:26.696Z",
+        "2026-12-20T08:43:56.711Z",
+        "2026-12-20T08:44:26.726Z",
+        "2026-12-20T08:44:56.743Z",
+        "2026-12-20T08:45:26.772Z",
+        "2026-12-20T08:45:56.786Z",
+        "2026-12-20T08:46:26.803Z",
+        "2026-12-20T08:46:56.811Z",
+        "2026-12-20T08:47:26.814Z",
+        "2026-12-20T08:47:56.814Z",
+        "2026-12-20T08:48:26.844Z",
+        "2026-12-20T08:48:56.858Z",
+        "2026-12-20T08:49:26.873Z",
+        "2026-12-20T08:49:56.892Z",
+        "2026-12-20T08:50:26.912Z",
+        "2026-12-20T08:50:56.934Z",
+        "2026-12-20T08:51:26.949Z",
+        "2026-12-20T08:51:56.972Z",
+        "2026-12-20T08:52:27.002Z",
+        "2026-12-20T08:52:57.032Z",
+        "2026-12-20T08:53:27.043Z",
+        "2026-12-20T08:53:57.073Z",
+        "2026-12-20T08:54:27.097Z",
+        "2026-12-20T08:54:57.124Z",
+        "2026-12-20T08:55:27.155Z",
+        "2026-12-20T08:55:57.185Z",
+        "2026-12-20T08:56:27.216Z",
+        "2026-12-20T08:56:57.219Z",
+        "2026-12-20T08:57:27.249Z",
+        "2026-12-20T08:57:57.257Z",
+        "2026-12-20T08:58:27.267Z",
+        "2026-12-20T08:58:57.297Z",
+        "2026-12-20T08:59:27.327Z",
+        "2026-12-20T08:59:57.333Z",
+        "2026-12-20T09:00:27.363Z",
+        "2026-12-20T09:00:57.379Z",
+        "2026-12-20T09:01:27.394Z",
+        "2026-12-20T09:01:57.408Z",
+        "2026-12-20T09:02:27.423Z",
+        "2026-12-20T09:02:57.438Z",
+        "2026-12-20T09:03:27.455Z",
+        "2026-12-20T09:03:57.485Z",
+        "2026-12-20T09:04:27.515Z",
+        "2026-12-20T09:04:57.519Z",
+        "2026-12-20T09:05:27.545Z",
+        "2026-12-20T09:05:57.560Z",
+        "2026-12-20T09:06:27.591Z",
+        "2026-12-20T09:06:57.606Z",
+        "2026-12-20T09:07:27.619Z",
+        "2026-12-20T09:07:57.643Z",
+        "2026-12-20T09:08:27.650Z",
+        "2026-12-20T09:08:57.665Z",
+        "2026-12-20T09:09:27.695Z",
+        "2026-12-20T09:09:57.707Z",
+        "2026-12-20T09:10:27.737Z",
+        "2026-12-20T09:10:57.767Z",
+        "2026-12-20T09:11:27.797Z",
+        "2026-12-20T09:11:57.827Z",
+        "2026-12-20T09:12:27.835Z",
+        "2026-12-20T09:12:57.866Z",
+        "2026-12-20T09:13:27.896Z",
+        "2026-12-20T09:13:57.899Z",
+        "2026-12-20T09:14:27.929Z",
+        "2026-12-20T09:14:57.960Z",
+        "2026-12-20T09:15:27.963Z",
+        "2026-12-20T09:15:57.994Z",
+        "2026-12-20T09:16:28.024Z",
+        "2026-12-20T09:16:58.054Z",
+        "2026-12-20T09:17:28.075Z",
+        "2026-12-20T09:17:58.097Z",
+        "2026-12-20T09:18:28.099Z",
+        "2026-12-20T09:18:58.106Z",
+        "2026-12-20T09:19:28.137Z",
+        "2026-12-20T09:19:58.155Z",
+        "2026-12-20T09:20:28.163Z",
+        "2026-12-20T09:20:58.193Z",
+        "2026-12-20T09:21:28.195Z",
+        "2026-12-20T09:21:58.225Z",
+        "2026-12-20T09:22:28.247Z",
+        "2026-12-20T09:22:58.278Z",
+        "2026-12-20T09:23:28.308Z",
+        "2026-12-20T09:23:58.339Z",
+        "2026-12-20T09:24:28.347Z",
+        "2026-12-20T09:24:58.378Z",
+        "2026-12-20T09:25:28.409Z",
+        "2026-12-20T09:25:58.411Z",
+        "2026-12-20T09:26:28.441Z",
+        "2026-12-20T09:26:58.467Z",
+        "2026-12-20T09:27:28.497Z",
+        "2026-12-20T09:27:58.528Z",
+        "2026-12-20T09:28:28.555Z",
+        "2026-12-20T09:28:58.566Z",
+        "2026-12-20T09:29:28.597Z",
+        "2026-12-20T09:29:58.628Z",
+        "2026-12-20T09:30:28.658Z",
+        "2026-12-20T09:30:58.690Z",
+        "2026-12-20T09:31:28.715Z",
+        "2026-12-20T09:31:58.738Z",
+        "2026-12-20T09:32:28.769Z",
+        "2026-12-20T09:32:58.779Z",
+        "2026-12-20T09:33:28.810Z",
+        "2026-12-20T09:33:58.840Z",
+        "2026-12-20T09:34:28.870Z",
+        "2026-12-20T09:34:58.901Z",
+        "2026-12-20T09:35:28.904Z",
+        "2026-12-20T09:35:58.912Z",
+        "2026-12-20T09:36:28.931Z",
+        "2026-12-20T09:36:58.962Z",
+        "2026-12-20T09:37:28.992Z",
+        "2026-12-20T09:37:59.023Z",
+        "2026-12-20T09:38:29.053Z",
+        "2026-12-20T09:38:59.073Z",
+        "2026-12-20T09:39:29.094Z",
+        "2026-12-20T09:39:59.125Z",
+        "2026-12-20T09:40:29.155Z",
+        "2026-12-20T09:40:59.163Z",
+        "2026-12-20T09:41:29.193Z",
+        "2026-12-20T09:41:59.223Z",
+        "2026-12-20T09:42:29.251Z",
+        "2026-12-20T09:42:59.275Z",
+        "2026-12-20T09:43:29.305Z",
+        "2026-12-20T09:43:59.336Z",
+        "2026-12-20T09:44:29.339Z",
+        "2026-12-20T09:44:59.369Z",
+        "2026-12-20T09:45:29.385Z",
+        "2026-12-20T09:45:59.403Z",
+        "2026-12-20T09:46:29.433Z",
+        "2026-12-20T09:46:59.463Z",
+        "2026-12-20T09:47:29.474Z",
+        "2026-12-20T09:47:59.499Z",
+        "2026-12-20T09:48:29.530Z",
+        "2026-12-20T09:48:59.536Z",
+        "2026-12-20T09:49:29.540Z",
+        "2026-12-20T09:49:59.570Z",
+        "2026-12-20T09:50:29.595Z",
+        "2026-12-20T09:50:59.625Z",
+        "2026-12-20T09:51:29.656Z",
+        "2026-12-20T09:51:59.686Z",
+        "2026-12-20T09:52:29.692Z",
+        "2026-12-20T09:52:59.722Z",
+        "2026-12-20T09:53:29.752Z",
+        "2026-12-20T09:53:59.782Z",
+        "2026-12-20T09:54:29.812Z",
+        "2026-12-20T09:54:59.835Z",
+        "2026-12-20T09:55:29.845Z",
+        "2026-12-20T09:55:59.875Z",
+        "2026-12-20T09:56:29.896Z",
+        "2026-12-20T09:56:59.907Z",
+        "2026-12-20T09:57:29.923Z",
+        "2026-12-20T09:57:59.953Z",
+        "2026-12-20T09:58:29.984Z",
+        "2026-12-20T09:58:59.994Z",
+        "2026-12-20T09:59:30.025Z",
+        "2026-12-20T10:00:00.035Z",
+        "2026-12-20T10:00:30.065Z",
+        "2026-12-20T10:01:00.083Z",
+        "2026-12-20T10:01:30.114Z",
+        "2026-12-20T10:02:00.144Z",
+        "2026-12-20T10:02:30.175Z",
+        "2026-12-20T10:03:00.205Z",
+        "2026-12-20T10:03:30.219Z",
+        "2026-12-20T10:04:00.250Z",
+        "2026-12-20T10:04:30.275Z",
+        "2026-12-20T10:05:00.291Z",
+        "2026-12-20T10:05:30.321Z",
+        "2026-12-20T10:06:00.323Z",
+        "2026-12-20T10:06:30.339Z",
+        "2026-12-20T10:07:00.370Z",
+        "2026-12-20T10:07:30.371Z",
+        "2026-12-20T10:08:00.387Z",
+        "2026-12-20T10:08:30.417Z",
+        "2026-12-20T10:09:00.421Z",
+        "2026-12-20T10:09:30.452Z",
+        "2026-12-20T10:10:00.483Z",
+        "2026-12-20T10:10:30.506Z",
+        "2026-12-20T10:11:00.536Z",
+        "2026-12-20T10:11:30.568Z",
+        "2026-12-20T10:12:00.598Z",
+        "2026-12-20T10:12:30.603Z",
+        "2026-12-20T10:13:00.634Z",
+        "2026-12-20T10:13:30.651Z",
+        "2026-12-20T10:14:00.667Z",
+        "2026-12-20T10:14:30.696Z",
+        "2026-12-20T10:15:00.726Z",
+        "2026-12-20T10:15:30.756Z",
+        "2026-12-20T10:16:00.786Z",
+        "2026-12-20T10:16:30.814Z",
+        "2026-12-20T10:17:00.844Z",
+        "2026-12-20T10:17:30.874Z",
+        "2026-12-20T10:18:00.899Z",
+        "2026-12-20T10:18:30.903Z",
+        "2026-12-20T10:19:00.931Z",
+        "2026-12-20T10:19:30.953Z",
+        "2026-12-20T10:20:00.972Z",
+        "2026-12-20T10:20:30.977Z",
+        "2026-12-20T10:21:00.995Z",
+        "2026-12-20T10:21:31.011Z",
+        "2026-12-20T10:22:01.027Z",
+        "2026-12-20T10:22:31.057Z",
+        "2026-12-20T10:23:01.059Z",
+        "2026-12-20T10:23:31.086Z",
+        "2026-12-20T10:24:01.091Z",
+        "2026-12-20T10:24:31.107Z",
+        "2026-12-20T10:25:01.123Z",
+        "2026-12-20T10:25:31.139Z",
+        "2026-12-20T10:26:01.155Z",
+        "2026-12-20T10:26:31.171Z",
+        "2026-12-20T10:27:01.201Z",
+        "2026-12-20T10:27:31.207Z",
+        "2026-12-20T10:28:01.219Z",
+        "2026-12-20T10:28:31.235Z",
+        "2026-12-20T10:29:01.251Z",
+        "2026-12-20T10:29:31.281Z",
+        "2026-12-20T10:30:01.285Z",
+        "2026-12-20T10:30:31.291Z",
+        "2026-12-20T10:31:01.304Z",
+        "2026-12-20T10:31:31.315Z",
+        "2026-12-20T10:32:01.339Z",
+        "2026-12-20T10:32:31.370Z",
+        "2026-12-20T10:33:01.400Z",
+        "2026-12-20T10:33:31.431Z",
+        "2026-12-20T10:34:01.451Z",
+        "2026-12-20T10:34:31.470Z",
+        "2026-12-20T10:35:01.500Z",
+        "2026-12-20T10:35:31.518Z",
+        "2026-12-20T10:36:01.548Z",
+        "2026-12-20T10:36:31.579Z",
+        "2026-12-20T10:37:01.610Z",
+        "2026-12-20T10:37:31.611Z",
+        "2026-12-20T10:38:01.642Z",
+        "2026-12-20T10:38:31.669Z",
+        "2026-12-20T10:39:01.683Z",
+        "2026-12-20T10:39:31.714Z",
+        "2026-12-20T10:40:01.724Z",
+        "2026-12-20T10:40:31.747Z",
+        "2026-12-20T10:41:01.755Z",
+        "2026-12-20T10:41:31.758Z",
+        "2026-12-20T10:42:01.786Z",
+        "2026-12-20T10:42:31.816Z",
+        "2026-12-20T10:43:01.826Z",
+        "2026-12-20T10:43:31.856Z",
+        "2026-12-20T10:44:01.866Z",
+        "2026-12-20T10:44:31.881Z",
+        "2026-12-20T10:45:01.912Z",
+        "2026-12-20T10:45:31.919Z",
+        "2026-12-20T10:46:01.943Z",
+        "2026-12-20T10:46:31.958Z",
+        "2026-12-20T10:47:01.973Z",
+        "2026-12-20T10:47:32.003Z",
+        "2026-12-20T10:48:02.033Z",
+        "2026-12-20T10:48:32.063Z",
+        "2026-12-20T10:49:02.083Z",
+        "2026-12-20T10:49:32.107Z",
+        "2026-12-20T10:50:02.121Z",
+        "2026-12-20T10:50:32.134Z",
+        "2026-12-20T10:51:02.139Z"
+      ]
+    },
+    {
+      "job": "156117790907",
+      "window": {
+        "shiftId": "b74faf76-4925-46c9-94e4-7e89612ad26d",
+        "smoke": false,
+        "startUtc": "2026-12-20T10:52:00.164Z",
+        "endUtc": "2026-12-20T14:18:50.179Z",
+        "elapsedMs": 12410015,
+        "activeSumMs": 185682,
+        "largestGapMs": 30031,
+        "largestGapStartUtc": "2026-12-20T10:54:00.229Z",
+        "largestGapEndUtc": "2026-12-20T10:54:30.260Z",
+        "heartbeatCount": 413,
+        "suspensionCount": 0,
+        "taskCount": 21,
+        "completedCount": 21,
+        "successCount": 21,
+        "sevenHourCompleteUninterrupted": false
+      },
+      "tasks": [
+        {
+          "taskIndex": 0,
+          "state": "success",
+          "durationMs": 9300,
+          "startUtc": "2026-12-20T10:52:00.165Z",
+          "endUtc": "2026-12-20T10:52:09.465Z",
+          "exit": 0,
+          "evidenceId": "53f11ab0-d282-4bc1-abf5-e1c29d98bac9",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "124a6eec7f39b02a1170635d38e4a00e0f4c328b",
+            "id": "53f11ab0-d282-4bc1-abf5-e1c29d98bac9",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 34,
+            "testsAfter": 34,
+            "targetTestCount": 34,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T10:52:02.274Z",
+                "finished": "2026-12-20T10:52:05.048Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T10:52:05.050Z",
+                "finished": "2026-12-20T10:52:09.411Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T10:52:09.412Z",
+                "finished": "2026-12-20T10:52:09.413Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T10:52:09.414Z",
+                "finished": "2026-12-20T10:52:09.414Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T10:52:09.416Z",
+                "finished": "2026-12-20T10:52:09.416Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T10:52:09.419Z",
+                "finished": "2026-12-20T10:52:09.419Z"
+              },
+              "review": {
+                "started": "2026-12-20T10:52:09.420Z",
+                "finished": "2026-12-20T10:52:09.422Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 1,
+          "state": "success",
+          "durationMs": 8720,
+          "startUtc": "2026-12-20T11:02:20.185Z",
+          "endUtc": "2026-12-20T11:02:28.905Z",
+          "exit": 0,
+          "evidenceId": "e4ecd985-b167-4349-a4ec-53e36fb043f3",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "614a6ece862f01077df88d3e70556a973f005ce4",
+            "id": "e4ecd985-b167-4349-a4ec-53e36fb043f3",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 33,
+            "testsAfter": 33,
+            "targetTestCount": 33,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T11:02:22.251Z",
+                "finished": "2026-12-20T11:02:24.743Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T11:02:24.745Z",
+                "finished": "2026-12-20T11:02:28.849Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T11:02:28.851Z",
+                "finished": "2026-12-20T11:02:28.851Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T11:02:28.852Z",
+                "finished": "2026-12-20T11:02:28.853Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T11:02:28.854Z",
+                "finished": "2026-12-20T11:02:28.854Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T11:02:28.857Z",
+                "finished": "2026-12-20T11:02:28.858Z"
+              },
+              "review": {
+                "started": "2026-12-20T11:02:28.859Z",
+                "finished": "2026-12-20T11:02:28.860Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 2,
+          "state": "success",
+          "durationMs": 5768,
+          "startUtc": "2026-12-20T11:12:40.174Z",
+          "endUtc": "2026-12-20T11:12:45.942Z",
+          "exit": 0,
+          "evidenceId": "2d24be3b-6dee-411f-bf15-0f11cd6e4ff7",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "c9cb0aa835a2b9fb31b4bc21f5e6c5d578fadbb6",
+            "fix": "c9cb0aa835a2b9fb31b4bc21f5e6c5d578fadbb6",
+            "id": "2d24be3b-6dee-411f-bf15-0f11cd6e4ff7",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T11:12:42.254Z",
+                "finished": "2026-12-20T11:12:43.758Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T11:12:42.975Z",
+                "finished": "2026-12-20T11:12:43.758Z"
+              },
+              "join": {
+                "started": "2026-12-20T11:12:43.761Z",
+                "finished": "2026-12-20T11:12:45.891Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T11:12:43.762Z",
+                "finished": "2026-12-20T11:12:44.814Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T11:12:44.814Z",
+                "finished": "2026-12-20T11:12:45.891Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 3,
+          "state": "success",
+          "durationMs": 8647,
+          "startUtc": "2026-12-20T11:23:00.194Z",
+          "endUtc": "2026-12-20T11:23:08.841Z",
+          "exit": 0,
+          "evidenceId": "76404718-2069-41f4-bb6f-674fe958d90c",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "c0c8ec502819e2cc06c380d69f7b348f2f1324bd",
+            "id": "76404718-2069-41f4-bb6f-674fe958d90c",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 32,
+            "testsAfter": 32,
+            "targetTestCount": 32,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T11:23:02.283Z",
+                "finished": "2026-12-20T11:23:04.644Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T11:23:04.647Z",
+                "finished": "2026-12-20T11:23:08.786Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T11:23:08.788Z",
+                "finished": "2026-12-20T11:23:08.788Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T11:23:08.789Z",
+                "finished": "2026-12-20T11:23:08.790Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T11:23:08.791Z",
+                "finished": "2026-12-20T11:23:08.791Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T11:23:08.794Z",
+                "finished": "2026-12-20T11:23:08.794Z"
+              },
+              "review": {
+                "started": "2026-12-20T11:23:08.796Z",
+                "finished": "2026-12-20T11:23:08.797Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 4,
+          "state": "success",
+          "durationMs": 8866,
+          "startUtc": "2026-12-20T11:33:20.168Z",
+          "endUtc": "2026-12-20T11:33:29.034Z",
+          "exit": 0,
+          "evidenceId": "f7e459e4-e975-4c49-aff0-3492fff7630c",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "34b9a495c776f9467406059c56a284d9d933cab5",
+            "id": "f7e459e4-e975-4c49-aff0-3492fff7630c",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 31,
+            "testsAfter": 31,
+            "targetTestCount": 31,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T11:33:22.254Z",
+                "finished": "2026-12-20T11:33:24.755Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T11:33:24.757Z",
+                "finished": "2026-12-20T11:33:28.978Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T11:33:28.980Z",
+                "finished": "2026-12-20T11:33:28.981Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T11:33:28.982Z",
+                "finished": "2026-12-20T11:33:28.982Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T11:33:28.984Z",
+                "finished": "2026-12-20T11:33:28.984Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T11:33:28.986Z",
+                "finished": "2026-12-20T11:33:28.987Z"
+              },
+              "review": {
+                "started": "2026-12-20T11:33:28.988Z",
+                "finished": "2026-12-20T11:33:28.989Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 5,
+          "state": "success",
+          "durationMs": 5744,
+          "startUtc": "2026-12-20T11:43:40.173Z",
+          "endUtc": "2026-12-20T11:43:45.917Z",
+          "exit": 0,
+          "evidenceId": "f44381b6-deb3-4cbd-bfe2-f0be1c897d01",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "849eca3542ce58c988785e00104357a0be0248b3",
+            "fix": "849eca3542ce58c988785e00104357a0be0248b3",
+            "id": "f44381b6-deb3-4cbd-bfe2-f0be1c897d01",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T11:43:42.228Z",
+                "finished": "2026-12-20T11:43:43.720Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T11:43:42.940Z",
+                "finished": "2026-12-20T11:43:43.720Z"
+              },
+              "join": {
+                "started": "2026-12-20T11:43:43.723Z",
+                "finished": "2026-12-20T11:43:45.858Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T11:43:43.723Z",
+                "finished": "2026-12-20T11:43:44.793Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T11:43:44.793Z",
+                "finished": "2026-12-20T11:43:45.858Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 6,
+          "state": "success",
+          "durationMs": 8702,
+          "startUtc": "2026-12-20T11:54:00.192Z",
+          "endUtc": "2026-12-20T11:54:08.894Z",
+          "exit": 0,
+          "evidenceId": "8f211f66-c83e-4d02-bb3c-783f6bee13f9",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "b9c75fcb237c7da5bdef607aa9453fa4cbc78060",
+            "id": "8f211f66-c83e-4d02-bb3c-783f6bee13f9",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 30,
+            "testsAfter": 30,
+            "targetTestCount": 30,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T11:54:02.275Z",
+                "finished": "2026-12-20T11:54:04.689Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T11:54:04.691Z",
+                "finished": "2026-12-20T11:54:08.840Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T11:54:08.841Z",
+                "finished": "2026-12-20T11:54:08.842Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T11:54:08.843Z",
+                "finished": "2026-12-20T11:54:08.843Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T11:54:08.845Z",
+                "finished": "2026-12-20T11:54:08.845Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T11:54:08.848Z",
+                "finished": "2026-12-20T11:54:08.848Z"
+              },
+              "review": {
+                "started": "2026-12-20T11:54:08.849Z",
+                "finished": "2026-12-20T11:54:08.850Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 7,
+          "state": "success",
+          "durationMs": 8951,
+          "startUtc": "2026-12-20T12:04:20.173Z",
+          "endUtc": "2026-12-20T12:04:29.124Z",
+          "exit": 0,
+          "evidenceId": "e10dd4f6-99ff-4e19-ba26-d468973163b7",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "c00947efb4d537d738d992a89eab50127465e57e",
+            "id": "e10dd4f6-99ff-4e19-ba26-d468973163b7",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 29,
+            "testsAfter": 29,
+            "targetTestCount": 29,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T12:04:22.287Z",
+                "finished": "2026-12-20T12:04:24.820Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T12:04:24.828Z",
+                "finished": "2026-12-20T12:04:29.065Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T12:04:29.067Z",
+                "finished": "2026-12-20T12:04:29.067Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T12:04:29.069Z",
+                "finished": "2026-12-20T12:04:29.069Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T12:04:29.070Z",
+                "finished": "2026-12-20T12:04:29.071Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T12:04:29.073Z",
+                "finished": "2026-12-20T12:04:29.074Z"
+              },
+              "review": {
+                "started": "2026-12-20T12:04:29.075Z",
+                "finished": "2026-12-20T12:04:29.076Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 8,
+          "state": "success",
+          "durationMs": 5784,
+          "startUtc": "2026-12-20T12:14:40.172Z",
+          "endUtc": "2026-12-20T12:14:45.956Z",
+          "exit": 0,
+          "evidenceId": "cf80697c-1767-4cae-a8c1-413702ebefe4",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "6fff547c7fc96dde873b28a8f5ddcf62c03df5bd",
+            "fix": "6fff547c7fc96dde873b28a8f5ddcf62c03df5bd",
+            "id": "cf80697c-1767-4cae-a8c1-413702ebefe4",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T12:14:42.263Z",
+                "finished": "2026-12-20T12:14:43.783Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T12:14:43.004Z",
+                "finished": "2026-12-20T12:14:43.784Z"
+              },
+              "join": {
+                "started": "2026-12-20T12:14:43.786Z",
+                "finished": "2026-12-20T12:14:45.898Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T12:14:43.786Z",
+                "finished": "2026-12-20T12:14:44.840Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T12:14:44.840Z",
+                "finished": "2026-12-20T12:14:45.898Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 9,
+          "state": "success",
+          "durationMs": 8821,
+          "startUtc": "2026-12-20T12:25:00.180Z",
+          "endUtc": "2026-12-20T12:25:09.001Z",
+          "exit": 0,
+          "evidenceId": "520e4ac6-94a1-485b-a30f-ba5ecb68b5d6",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "e50374972515314977d7a63ee6bd9e4215402065",
+            "id": "520e4ac6-94a1-485b-a30f-ba5ecb68b5d6",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 28,
+            "testsAfter": 28,
+            "targetTestCount": 28,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T12:25:02.313Z",
+                "finished": "2026-12-20T12:25:04.756Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T12:25:04.764Z",
+                "finished": "2026-12-20T12:25:08.942Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T12:25:08.944Z",
+                "finished": "2026-12-20T12:25:08.944Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T12:25:08.945Z",
+                "finished": "2026-12-20T12:25:08.946Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T12:25:08.947Z",
+                "finished": "2026-12-20T12:25:08.947Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T12:25:08.950Z",
+                "finished": "2026-12-20T12:25:08.950Z"
+              },
+              "review": {
+                "started": "2026-12-20T12:25:08.952Z",
+                "finished": "2026-12-20T12:25:08.953Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 10,
+          "state": "success",
+          "durationMs": 8895,
+          "startUtc": "2026-12-20T12:35:20.179Z",
+          "endUtc": "2026-12-20T12:35:29.074Z",
+          "exit": 0,
+          "evidenceId": "c4a313bf-3808-4419-8255-13c4babdb9ce",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "761af4c5017902ab0245ff9651d697ae98584106",
+            "id": "c4a313bf-3808-4419-8255-13c4babdb9ce",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 27,
+            "testsAfter": 27,
+            "targetTestCount": 27,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T12:35:22.317Z",
+                "finished": "2026-12-20T12:35:24.815Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T12:35:24.817Z",
+                "finished": "2026-12-20T12:35:29.008Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T12:35:29.010Z",
+                "finished": "2026-12-20T12:35:29.010Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T12:35:29.012Z",
+                "finished": "2026-12-20T12:35:29.012Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T12:35:29.014Z",
+                "finished": "2026-12-20T12:35:29.014Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T12:35:29.023Z",
+                "finished": "2026-12-20T12:35:29.023Z"
+              },
+              "review": {
+                "started": "2026-12-20T12:35:29.025Z",
+                "finished": "2026-12-20T12:35:29.026Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 11,
+          "state": "success",
+          "durationMs": 5764,
+          "startUtc": "2026-12-20T12:45:40.171Z",
+          "endUtc": "2026-12-20T12:45:45.935Z",
+          "exit": 0,
+          "evidenceId": "b853c2e0-6185-4a35-ab56-107576e75540",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "6400216aa3dbc91e110c669ac2f61e0427b1d017",
+            "fix": "6400216aa3dbc91e110c669ac2f61e0427b1d017",
+            "id": "b853c2e0-6185-4a35-ab56-107576e75540",
+            "historical": false,
+            "verdict": null,
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 3,
+            "testsAfter": 3,
+            "targetTestCount": 3,
+            "stages": {
+              "historian": {
+                "started": "2026-12-20T12:45:42.260Z",
+                "finished": "2026-12-20T12:45:43.751Z"
+              },
+              "investigator": {
+                "started": "2026-12-20T12:45:42.978Z",
+                "finished": "2026-12-20T12:45:43.751Z"
+              },
+              "join": {
+                "started": "2026-12-20T12:45:43.754Z",
+                "finished": "2026-12-20T12:45:45.879Z"
+              },
+              "json.js": {
+                "started": "2026-12-20T12:45:43.754Z",
+                "finished": "2026-12-20T12:45:44.818Z"
+              },
+              "clean.js": {
+                "started": "2026-12-20T12:45:44.819Z",
+                "finished": "2026-12-20T12:45:45.878Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": {
+              "CLEAN": 1,
+              "CONFIRMED": 1,
+              "INCONCLUSIVE": 0
+            }
+          }
+        },
+        {
+          "taskIndex": 12,
+          "state": "success",
+          "durationMs": 8997,
+          "startUtc": "2026-12-20T12:56:00.189Z",
+          "endUtc": "2026-12-20T12:56:09.186Z",
+          "exit": 0,
+          "evidenceId": "4a105e11-4f14-4b53-a890-30e175a6023f",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "25509bcd662f0db12dbb8e173d6d69dc4a63d659",
+            "id": "4a105e11-4f14-4b53-a890-30e175a6023f",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 26,
+            "testsAfter": 26,
+            "targetTestCount": 26,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T12:56:02.278Z",
+                "finished": "2026-12-20T12:56:04.889Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T12:56:04.892Z",
+                "finished": "2026-12-20T12:56:09.120Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T12:56:09.122Z",
+                "finished": "2026-12-20T12:56:09.122Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T12:56:09.123Z",
+                "finished": "2026-12-20T12:56:09.124Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T12:56:09.125Z",
+                "finished": "2026-12-20T12:56:09.125Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T12:56:09.128Z",
+                "finished": "2026-12-20T12:56:09.128Z"
+              },
+              "review": {
+                "started": "2026-12-20T12:56:09.130Z",
+                "finished": "2026-12-20T12:56:09.131Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 13,
+          "state": "success",
+          "durationMs": 8938,
+          "startUtc": "2026-12-20T13:06:20.179Z",
+          "endUtc": "2026-12-20T13:06:29.117Z",
+          "exit": 0,
+          "evidenceId": "9861968a-0d61-47d9-8b0f-c27701023378",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "78913861dd2e95bc8f0627def26b4e43c556b59a",
+            "id": "9861968a-0d61-47d9-8b0f-c27701023378",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 22,
+            "testsAfter": 22,
+            "targetTestCount": 22,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T13:06:22.275Z",
+                "finished": "2026-12-20T13:06:24.809Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T13:06:24.811Z",
+                "finished": "2026-12-20T13:06:29.062Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T13:06:29.063Z",
+                "finished": "2026-12-20T13:06:29.064Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T13:06:29.065Z",
+                "finished": "2026-12-20T13:06:29.065Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T13:06:29.067Z",
+                "finished": "2026-12-20T13:06:29.067Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T13:06:29.070Z",
+                "finished": "2026-12-20T13:06:29.070Z"
+              },
+              "review": {
+                "started": "2026-12-20T13:06:29.071Z",
+                "finished": "2026-12-20T13:06:29.073Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 14,
+          "state": "success",
+          "durationMs": 8803,
+          "startUtc": "2026-12-20T13:16:40.168Z",
+          "endUtc": "2026-12-20T13:16:48.971Z",
+          "exit": 0,
+          "evidenceId": "3084d065-beb1-4fd2-859b-1072f12b35f3",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "a0410bb189906b25000fc118ce06ba84c07971c6",
+            "fix": "2f55b19fe23ce7efc19addf4f717a2fb09ef2e51",
+            "id": "3084d065-beb1-4fd2-859b-1072f12b35f3",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 20,
+            "testsAfter": 20,
+            "targetTestCount": 20,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T13:16:42.250Z",
+                "finished": "2026-12-20T13:16:44.734Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T13:16:44.737Z",
+                "finished": "2026-12-20T13:16:48.912Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T13:16:48.919Z",
+                "finished": "2026-12-20T13:16:48.919Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T13:16:48.921Z",
+                "finished": "2026-12-20T13:16:48.921Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T13:16:48.922Z",
+                "finished": "2026-12-20T13:16:48.923Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T13:16:48.925Z",
+                "finished": "2026-12-20T13:16:48.925Z"
+              },
+              "review": {
+                "started": "2026-12-20T13:16:48.927Z",
+                "finished": "2026-12-20T13:16:48.928Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 15,
+          "state": "success",
+          "durationMs": 11322,
+          "startUtc": "2026-12-20T13:27:00.188Z",
+          "endUtc": "2026-12-20T13:27:11.510Z",
+          "exit": 0,
+          "evidenceId": "0e332d4b-93d3-4a40-9afd-ae2db0ead302",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+            "fix": "fa0e8016bbf8c8dbebe0ee684ddf36c83953cbd9",
+            "id": "0e332d4b-93d3-4a40-9afd-ae2db0ead302",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 47,
+            "testsAfter": 47,
+            "targetTestCount": 47,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T13:27:02.279Z",
+                "finished": "2026-12-20T13:27:05.455Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T13:27:05.457Z",
+                "finished": "2026-12-20T13:27:11.455Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T13:27:11.457Z",
+                "finished": "2026-12-20T13:27:11.457Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T13:27:11.459Z",
+                "finished": "2026-12-20T13:27:11.459Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T13:27:11.460Z",
+                "finished": "2026-12-20T13:27:11.461Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T13:27:11.463Z",
+                "finished": "2026-12-20T13:27:11.463Z"
+              },
+              "review": {
+                "started": "2026-12-20T13:27:11.465Z",
+                "finished": "2026-12-20T13:27:11.466Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 16,
+          "state": "success",
+          "durationMs": 11614,
+          "startUtc": "2026-12-20T13:37:20.177Z",
+          "endUtc": "2026-12-20T13:37:31.791Z",
+          "exit": 0,
+          "evidenceId": "b7209a7b-3ccc-4f2d-99d9-105978fd6b21",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+            "fix": "8b2dff2f62d50aed246073f0472369532a9c8cf8",
+            "id": "b7209a7b-3ccc-4f2d-99d9-105978fd6b21",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 46,
+            "testsAfter": 46,
+            "targetTestCount": 46,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T13:37:22.253Z",
+                "finished": "2026-12-20T13:37:25.236Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T13:37:25.244Z",
+                "finished": "2026-12-20T13:37:31.736Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T13:37:31.737Z",
+                "finished": "2026-12-20T13:37:31.738Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T13:37:31.739Z",
+                "finished": "2026-12-20T13:37:31.740Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T13:37:31.741Z",
+                "finished": "2026-12-20T13:37:31.741Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T13:37:31.744Z",
+                "finished": "2026-12-20T13:37:31.744Z"
+              },
+              "review": {
+                "started": "2026-12-20T13:37:31.745Z",
+                "finished": "2026-12-20T13:37:31.746Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 17,
+          "state": "success",
+          "durationMs": 11855,
+          "startUtc": "2026-12-20T13:47:40.168Z",
+          "endUtc": "2026-12-20T13:47:52.023Z",
+          "exit": 0,
+          "evidenceId": "1df717cf-30b0-461b-9907-07c3ce537fb5",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+            "fix": "ebfe42ebe4830aa86fa978cdca208d50a1fe71a7",
+            "id": "1df717cf-30b0-461b-9907-07c3ce537fb5",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 44,
+            "testsAfter": 44,
+            "targetTestCount": 44,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T13:47:42.281Z",
+                "finished": "2026-12-20T13:47:45.332Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T13:47:45.340Z",
+                "finished": "2026-12-20T13:47:51.965Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T13:47:51.967Z",
+                "finished": "2026-12-20T13:47:51.967Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T13:47:51.969Z",
+                "finished": "2026-12-20T13:47:51.969Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T13:47:51.970Z",
+                "finished": "2026-12-20T13:47:51.971Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T13:47:51.973Z",
+                "finished": "2026-12-20T13:47:51.973Z"
+              },
+              "review": {
+                "started": "2026-12-20T13:47:51.975Z",
+                "finished": "2026-12-20T13:47:51.976Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 18,
+          "state": "success",
+          "durationMs": 10145,
+          "startUtc": "2026-12-20T13:58:00.176Z",
+          "endUtc": "2026-12-20T13:58:10.321Z",
+          "exit": 0,
+          "evidenceId": "56931263-0806-46c0-965e-a591538ec4ee",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+            "fix": "a7dc168b395e5cb96b994eb7b67e8c77d0ed3b45",
+            "id": "56931263-0806-46c0-965e-a591538ec4ee",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 39,
+            "testsAfter": 39,
+            "targetTestCount": 39,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T13:58:02.264Z",
+                "finished": "2026-12-20T13:58:04.743Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T13:58:04.745Z",
+                "finished": "2026-12-20T13:58:10.265Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T13:58:10.267Z",
+                "finished": "2026-12-20T13:58:10.267Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T13:58:10.268Z",
+                "finished": "2026-12-20T13:58:10.269Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T13:58:10.270Z",
+                "finished": "2026-12-20T13:58:10.270Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T13:58:10.273Z",
+                "finished": "2026-12-20T13:58:10.273Z"
+              },
+              "review": {
+                "started": "2026-12-20T13:58:10.275Z",
+                "finished": "2026-12-20T13:58:10.276Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 19,
+          "state": "success",
+          "durationMs": 10035,
+          "startUtc": "2026-12-20T14:08:20.176Z",
+          "endUtc": "2026-12-20T14:08:30.211Z",
+          "exit": 0,
+          "evidenceId": "e3f89c88-eb42-4d2f-a16e-bb2e33221602",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+            "fix": "618aae9170a45f107dda83e16212e0f8d258a44e",
+            "id": "e3f89c88-eb42-4d2f-a16e-bb2e33221602",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 39,
+            "testsAfter": 39,
+            "targetTestCount": 39,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T14:08:22.263Z",
+                "finished": "2026-12-20T14:08:24.694Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T14:08:24.701Z",
+                "finished": "2026-12-20T14:08:30.156Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T14:08:30.158Z",
+                "finished": "2026-12-20T14:08:30.158Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T14:08:30.160Z",
+                "finished": "2026-12-20T14:08:30.160Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T14:08:30.161Z",
+                "finished": "2026-12-20T14:08:30.162Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T14:08:30.164Z",
+                "finished": "2026-12-20T14:08:30.164Z"
+              },
+              "review": {
+                "started": "2026-12-20T14:08:30.166Z",
+                "finished": "2026-12-20T14:08:30.167Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        },
+        {
+          "taskIndex": 20,
+          "state": "success",
+          "durationMs": 10011,
+          "startUtc": "2026-12-20T14:18:40.167Z",
+          "endUtc": "2026-12-20T14:18:50.178Z",
+          "exit": 0,
+          "evidenceId": "aadee569-6199-4b08-ac71-b6d3ad0b5c01",
+          "evidence": {
+            "gate": null,
+            "candidateTestsPassed": null,
+            "parentFailed": true,
+            "fixedPassed": true,
+            "target": "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+            "fix": "1ce8d2d766663478a1a2c05a947595b007589db8",
+            "id": "aadee569-6199-4b08-ac71-b6d3ad0b5c01",
+            "historical": true,
+            "verdict": "INCONCLUSIVE",
+            "candidateSha": null,
+            "gateSha": null,
+            "shaMatchesCandidate": null,
+            "testsBefore": 38,
+            "testsAfter": 38,
+            "targetTestCount": 38,
+            "stages": {
+              "history": {
+                "started": "2026-12-20T14:18:42.254Z",
+                "finished": "2026-12-20T14:18:44.709Z"
+              },
+              "investigate": {
+                "started": "2026-12-20T14:18:44.712Z",
+                "finished": "2026-12-20T14:18:50.121Z"
+              },
+              "propose1": {
+                "started": "2026-12-20T14:18:50.123Z",
+                "finished": "2026-12-20T14:18:50.123Z"
+              },
+              "evaluate1": {
+                "started": "2026-12-20T14:18:50.124Z",
+                "finished": "2026-12-20T14:18:50.125Z"
+              },
+              "propose2": {
+                "started": "2026-12-20T14:18:50.126Z",
+                "finished": "2026-12-20T14:18:50.126Z"
+              },
+              "evaluate2": {
+                "started": "2026-12-20T14:18:50.129Z",
+                "finished": "2026-12-20T14:18:50.129Z"
+              },
+              "review": {
+                "started": "2026-12-20T14:18:50.131Z",
+                "finished": "2026-12-20T14:18:50.132Z"
+              }
+            },
+            "tirionSteps": null,
+            "siblingClassifications": null
+          }
+        }
+      ],
+      "beats": [
+        "2026-12-20T10:52:30.185Z",
+        "2026-12-20T10:53:00.200Z",
+        "2026-12-20T10:53:30.214Z",
+        "2026-12-20T10:54:00.229Z",
+        "2026-12-20T10:54:30.260Z",
+        "2026-12-20T10:55:00.267Z",
+        "2026-12-20T10:55:30.297Z",
+        "2026-12-20T10:56:00.299Z",
+        "2026-12-20T10:56:30.323Z",
+        "2026-12-20T10:57:00.354Z",
+        "2026-12-20T10:57:30.360Z",
+        "2026-12-20T10:58:00.387Z",
+        "2026-12-20T10:58:30.417Z",
+        "2026-12-20T10:59:00.447Z",
+        "2026-12-20T10:59:30.477Z",
+        "2026-12-20T11:00:00.497Z",
+        "2026-12-20T11:00:30.515Z",
+        "2026-12-20T11:01:00.531Z",
+        "2026-12-20T11:01:30.562Z",
+        "2026-12-20T11:02:00.573Z",
+        "2026-12-20T11:02:30.574Z",
+        "2026-12-20T11:03:00.583Z",
+        "2026-12-20T11:03:30.593Z",
+        "2026-12-20T11:04:00.616Z",
+        "2026-12-20T11:04:30.643Z",
+        "2026-12-20T11:05:00.659Z",
+        "2026-12-20T11:05:30.678Z",
+        "2026-12-20T11:06:00.691Z",
+        "2026-12-20T11:06:30.721Z",
+        "2026-12-20T11:07:00.723Z",
+        "2026-12-20T11:07:30.742Z",
+        "2026-12-20T11:08:00.773Z",
+        "2026-12-20T11:08:30.804Z",
+        "2026-12-20T11:09:00.835Z",
+        "2026-12-20T11:09:30.864Z",
+        "2026-12-20T11:10:00.894Z",
+        "2026-12-20T11:10:30.922Z",
+        "2026-12-20T11:11:00.943Z",
+        "2026-12-20T11:11:30.973Z",
+        "2026-12-20T11:12:01.002Z",
+        "2026-12-20T11:12:31.011Z",
+        "2026-12-20T11:13:01.027Z",
+        "2026-12-20T11:13:31.058Z",
+        "2026-12-20T11:14:01.075Z",
+        "2026-12-20T11:14:31.082Z",
+        "2026-12-20T11:15:01.107Z",
+        "2026-12-20T11:15:31.123Z",
+        "2026-12-20T11:16:01.154Z",
+        "2026-12-20T11:16:31.185Z",
+        "2026-12-20T11:17:01.191Z",
+        "2026-12-20T11:17:31.202Z",
+        "2026-12-20T11:18:01.214Z",
+        "2026-12-20T11:18:31.245Z",
+        "2026-12-20T11:19:01.276Z",
+        "2026-12-20T11:19:31.289Z",
+        "2026-12-20T11:20:01.320Z",
+        "2026-12-20T11:20:31.323Z",
+        "2026-12-20T11:21:01.354Z",
+        "2026-12-20T11:21:31.385Z",
+        "2026-12-20T11:22:01.403Z",
+        "2026-12-20T11:22:31.411Z",
+        "2026-12-20T11:23:01.413Z",
+        "2026-12-20T11:23:31.436Z",
+        "2026-12-20T11:24:01.459Z",
+        "2026-12-20T11:24:31.485Z",
+        "2026-12-20T11:25:01.500Z",
+        "2026-12-20T11:25:31.507Z",
+        "2026-12-20T11:26:01.523Z",
+        "2026-12-20T11:26:31.539Z",
+        "2026-12-20T11:27:01.555Z",
+        "2026-12-20T11:27:31.571Z",
+        "2026-12-20T11:28:01.587Z",
+        "2026-12-20T11:28:31.618Z",
+        "2026-12-20T11:29:01.619Z",
+        "2026-12-20T11:29:31.635Z",
+        "2026-12-20T11:30:01.666Z",
+        "2026-12-20T11:30:31.667Z",
+        "2026-12-20T11:31:01.698Z",
+        "2026-12-20T11:31:31.699Z",
+        "2026-12-20T11:32:01.730Z",
+        "2026-12-20T11:32:31.748Z",
+        "2026-12-20T11:33:01.763Z",
+        "2026-12-20T11:33:31.766Z",
+        "2026-12-20T11:34:01.779Z",
+        "2026-12-20T11:34:31.795Z",
+        "2026-12-20T11:35:01.811Z",
+        "2026-12-20T11:35:31.842Z",
+        "2026-12-20T11:36:01.873Z",
+        "2026-12-20T11:36:31.902Z",
+        "2026-12-20T11:37:01.933Z",
+        "2026-12-20T11:37:31.939Z",
+        "2026-12-20T11:38:01.970Z",
+        "2026-12-20T11:38:32.000Z",
+        "2026-12-20T11:39:02.003Z",
+        "2026-12-20T11:39:32.019Z",
+        "2026-12-20T11:40:02.035Z",
+        "2026-12-20T11:40:32.066Z",
+        "2026-12-20T11:41:02.097Z",
+        "2026-12-20T11:41:32.123Z",
+        "2026-12-20T11:42:02.131Z",
+        "2026-12-20T11:42:32.162Z",
+        "2026-12-20T11:43:02.191Z",
+        "2026-12-20T11:43:32.195Z",
+        "2026-12-20T11:44:02.213Z",
+        "2026-12-20T11:44:32.244Z",
+        "2026-12-20T11:45:02.259Z",
+        "2026-12-20T11:45:32.290Z",
+        "2026-12-20T11:46:02.321Z",
+        "2026-12-20T11:46:32.335Z",
+        "2026-12-20T11:47:02.365Z",
+        "2026-12-20T11:47:32.387Z",
+        "2026-12-20T11:48:02.391Z",
+        "2026-12-20T11:48:32.422Z",
+        "2026-12-20T11:49:02.452Z",
+        "2026-12-20T11:49:32.482Z",
+        "2026-12-20T11:50:02.513Z",
+        "2026-12-20T11:50:32.544Z",
+        "2026-12-20T11:51:02.556Z",
+        "2026-12-20T11:51:32.584Z",
+        "2026-12-20T11:52:02.613Z",
+        "2026-12-20T11:52:32.640Z",
+        "2026-12-20T11:53:02.671Z",
+        "2026-12-20T11:53:32.702Z",
+        "2026-12-20T11:54:02.702Z",
+        "2026-12-20T11:54:32.725Z",
+        "2026-12-20T11:55:02.748Z",
+        "2026-12-20T11:55:32.776Z",
+        "2026-12-20T11:56:02.791Z",
+        "2026-12-20T11:56:32.806Z",
+        "2026-12-20T11:57:02.820Z",
+        "2026-12-20T11:57:32.835Z",
+        "2026-12-20T11:58:02.850Z",
+        "2026-12-20T11:58:32.873Z",
+        "2026-12-20T11:59:02.904Z",
+        "2026-12-20T11:59:32.935Z",
+        "2026-12-20T12:00:02.944Z",
+        "2026-12-20T12:00:32.973Z",
+        "2026-12-20T12:01:02.988Z",
+        "2026-12-20T12:01:33.003Z",
+        "2026-12-20T12:02:03.034Z",
+        "2026-12-20T12:02:33.065Z",
+        "2026-12-20T12:03:03.096Z",
+        "2026-12-20T12:03:33.126Z",
+        "2026-12-20T12:04:03.156Z",
+        "2026-12-20T12:04:33.161Z",
+        "2026-12-20T12:05:03.191Z",
+        "2026-12-20T12:05:33.203Z",
+        "2026-12-20T12:06:03.209Z",
+        "2026-12-20T12:06:33.238Z",
+        "2026-12-20T12:07:03.267Z",
+        "2026-12-20T12:07:33.298Z",
+        "2026-12-20T12:08:03.315Z",
+        "2026-12-20T12:08:33.343Z",
+        "2026-12-20T12:09:03.357Z",
+        "2026-12-20T12:09:33.372Z",
+        "2026-12-20T12:10:03.399Z",
+        "2026-12-20T12:10:33.429Z",
+        "2026-12-20T12:11:03.460Z",
+        "2026-12-20T12:11:33.491Z",
+        "2026-12-20T12:12:03.520Z",
+        "2026-12-20T12:12:33.551Z",
+        "2026-12-20T12:13:03.582Z",
+        "2026-12-20T12:13:33.613Z",
+        "2026-12-20T12:14:03.635Z",
+        "2026-12-20T12:14:33.666Z",
+        "2026-12-20T12:15:03.685Z",
+        "2026-12-20T12:15:33.714Z",
+        "2026-12-20T12:16:03.745Z",
+        "2026-12-20T12:16:33.767Z",
+        "2026-12-20T12:17:03.795Z",
+        "2026-12-20T12:17:33.825Z",
+        "2026-12-20T12:18:03.854Z",
+        "2026-12-20T12:18:33.885Z",
+        "2026-12-20T12:19:03.915Z",
+        "2026-12-20T12:19:33.939Z",
+        "2026-12-20T12:20:03.955Z",
+        "2026-12-20T12:20:33.965Z",
+        "2026-12-20T12:21:03.995Z",
+        "2026-12-20T12:21:34.009Z",
+        "2026-12-20T12:22:04.024Z",
+        "2026-12-20T12:22:34.039Z",
+        "2026-12-20T12:23:04.067Z",
+        "2026-12-20T12:23:34.098Z",
+        "2026-12-20T12:24:04.110Z",
+        "2026-12-20T12:24:34.131Z",
+        "2026-12-20T12:25:04.133Z",
+        "2026-12-20T12:25:34.159Z",
+        "2026-12-20T12:26:04.190Z",
+        "2026-12-20T12:26:34.220Z",
+        "2026-12-20T12:27:04.250Z",
+        "2026-12-20T12:27:34.281Z",
+        "2026-12-20T12:28:04.312Z",
+        "2026-12-20T12:28:34.343Z",
+        "2026-12-20T12:29:04.372Z",
+        "2026-12-20T12:29:34.403Z",
+        "2026-12-20T12:30:04.411Z",
+        "2026-12-20T12:30:34.420Z",
+        "2026-12-20T12:31:04.450Z",
+        "2026-12-20T12:31:34.451Z",
+        "2026-12-20T12:32:04.467Z",
+        "2026-12-20T12:32:34.498Z",
+        "2026-12-20T12:33:04.528Z",
+        "2026-12-20T12:33:34.558Z",
+        "2026-12-20T12:34:04.588Z",
+        "2026-12-20T12:34:34.598Z",
+        "2026-12-20T12:35:04.628Z",
+        "2026-12-20T12:35:34.632Z",
+        "2026-12-20T12:36:04.662Z",
+        "2026-12-20T12:36:34.692Z",
+        "2026-12-20T12:37:04.723Z",
+        "2026-12-20T12:37:34.754Z",
+        "2026-12-20T12:38:04.783Z",
+        "2026-12-20T12:38:34.795Z",
+        "2026-12-20T12:39:04.826Z",
+        "2026-12-20T12:39:34.835Z",
+        "2026-12-20T12:40:04.866Z",
+        "2026-12-20T12:40:34.867Z",
+        "2026-12-20T12:41:04.883Z",
+        "2026-12-20T12:41:34.899Z",
+        "2026-12-20T12:42:04.930Z",
+        "2026-12-20T12:42:34.961Z",
+        "2026-12-20T12:43:04.990Z",
+        "2026-12-20T12:43:35.020Z",
+        "2026-12-20T12:44:05.051Z",
+        "2026-12-20T12:44:35.081Z",
+        "2026-12-20T12:45:05.111Z",
+        "2026-12-20T12:45:35.112Z",
+        "2026-12-20T12:46:05.132Z",
+        "2026-12-20T12:46:35.135Z",
+        "2026-12-20T12:47:05.159Z",
+        "2026-12-20T12:47:35.190Z",
+        "2026-12-20T12:48:05.217Z",
+        "2026-12-20T12:48:35.246Z",
+        "2026-12-20T12:49:05.276Z",
+        "2026-12-20T12:49:35.283Z",
+        "2026-12-20T12:50:05.314Z",
+        "2026-12-20T12:50:35.331Z",
+        "2026-12-20T12:51:05.362Z",
+        "2026-12-20T12:51:35.376Z",
+        "2026-12-20T12:52:05.395Z",
+        "2026-12-20T12:52:35.408Z",
+        "2026-12-20T12:53:05.438Z",
+        "2026-12-20T12:53:35.459Z",
+        "2026-12-20T12:54:05.488Z",
+        "2026-12-20T12:54:35.519Z",
+        "2026-12-20T12:55:05.550Z",
+        "2026-12-20T12:55:35.581Z",
+        "2026-12-20T12:56:05.581Z",
+        "2026-12-20T12:56:35.587Z",
+        "2026-12-20T12:57:05.618Z",
+        "2026-12-20T12:57:35.643Z",
+        "2026-12-20T12:58:05.651Z",
+        "2026-12-20T12:58:35.682Z",
+        "2026-12-20T12:59:05.712Z",
+        "2026-12-20T12:59:35.715Z",
+        "2026-12-20T13:00:05.718Z",
+        "2026-12-20T13:00:35.731Z",
+        "2026-12-20T13:01:05.762Z",
+        "2026-12-20T13:01:35.774Z",
+        "2026-12-20T13:02:05.779Z",
+        "2026-12-20T13:02:35.809Z",
+        "2026-12-20T13:03:05.833Z",
+        "2026-12-20T13:03:35.863Z",
+        "2026-12-20T13:04:05.879Z",
+        "2026-12-20T13:04:35.891Z",
+        "2026-12-20T13:05:05.922Z",
+        "2026-12-20T13:05:35.930Z",
+        "2026-12-20T13:06:05.961Z",
+        "2026-12-20T13:06:35.969Z",
+        "2026-12-20T13:07:05.971Z",
+        "2026-12-20T13:07:35.987Z",
+        "2026-12-20T13:08:06.002Z",
+        "2026-12-20T13:08:36.019Z",
+        "2026-12-20T13:09:06.050Z",
+        "2026-12-20T13:09:36.069Z",
+        "2026-12-20T13:10:06.090Z",
+        "2026-12-20T13:10:36.115Z",
+        "2026-12-20T13:11:06.146Z",
+        "2026-12-20T13:11:36.177Z",
+        "2026-12-20T13:12:06.206Z",
+        "2026-12-20T13:12:36.212Z",
+        "2026-12-20T13:13:06.216Z",
+        "2026-12-20T13:13:36.244Z",
+        "2026-12-20T13:14:06.258Z",
+        "2026-12-20T13:14:36.275Z",
+        "2026-12-20T13:15:06.306Z",
+        "2026-12-20T13:15:36.337Z",
+        "2026-12-20T13:16:06.366Z",
+        "2026-12-20T13:16:36.388Z",
+        "2026-12-20T13:17:06.405Z",
+        "2026-12-20T13:17:36.436Z",
+        "2026-12-20T13:18:06.459Z",
+        "2026-12-20T13:18:36.490Z",
+        "2026-12-20T13:19:06.521Z",
+        "2026-12-20T13:19:36.550Z",
+        "2026-12-20T13:20:06.578Z",
+        "2026-12-20T13:20:36.593Z",
+        "2026-12-20T13:21:06.613Z",
+        "2026-12-20T13:21:36.643Z",
+        "2026-12-20T13:22:06.674Z",
+        "2026-12-20T13:22:36.705Z",
+        "2026-12-20T13:23:06.731Z",
+        "2026-12-20T13:23:36.762Z",
+        "2026-12-20T13:24:06.792Z",
+        "2026-12-20T13:24:36.822Z",
+        "2026-12-20T13:25:06.853Z",
+        "2026-12-20T13:25:36.884Z",
+        "2026-12-20T13:26:06.913Z",
+        "2026-12-20T13:26:36.943Z",
+        "2026-12-20T13:27:06.944Z",
+        "2026-12-20T13:27:36.970Z",
+        "2026-12-20T13:28:07.001Z",
+        "2026-12-20T13:28:37.017Z",
+        "2026-12-20T13:29:07.033Z",
+        "2026-12-20T13:29:37.048Z",
+        "2026-12-20T13:30:07.063Z",
+        "2026-12-20T13:30:37.078Z",
+        "2026-12-20T13:31:07.092Z",
+        "2026-12-20T13:31:37.107Z",
+        "2026-12-20T13:32:07.122Z",
+        "2026-12-20T13:32:37.137Z",
+        "2026-12-20T13:33:07.151Z",
+        "2026-12-20T13:33:37.166Z",
+        "2026-12-20T13:34:07.187Z",
+        "2026-12-20T13:34:37.212Z",
+        "2026-12-20T13:35:07.227Z",
+        "2026-12-20T13:35:37.258Z",
+        "2026-12-20T13:36:07.283Z",
+        "2026-12-20T13:36:37.305Z",
+        "2026-12-20T13:37:07.330Z",
+        "2026-12-20T13:37:37.331Z",
+        "2026-12-20T13:38:07.347Z",
+        "2026-12-20T13:38:37.363Z",
+        "2026-12-20T13:39:07.379Z",
+        "2026-12-20T13:39:37.410Z",
+        "2026-12-20T13:40:07.441Z",
+        "2026-12-20T13:40:37.470Z",
+        "2026-12-20T13:41:07.475Z",
+        "2026-12-20T13:41:37.506Z",
+        "2026-12-20T13:42:07.537Z",
+        "2026-12-20T13:42:37.568Z",
+        "2026-12-20T13:43:07.593Z",
+        "2026-12-20T13:43:37.624Z",
+        "2026-12-20T13:44:07.655Z",
+        "2026-12-20T13:44:37.673Z",
+        "2026-12-20T13:45:07.685Z",
+        "2026-12-20T13:45:37.715Z",
+        "2026-12-20T13:46:07.746Z",
+        "2026-12-20T13:46:37.771Z",
+        "2026-12-20T13:47:07.802Z",
+        "2026-12-20T13:47:37.833Z",
+        "2026-12-20T13:48:07.849Z",
+        "2026-12-20T13:48:37.875Z",
+        "2026-12-20T13:49:07.906Z",
+        "2026-12-20T13:49:37.937Z",
+        "2026-12-20T13:50:07.966Z",
+        "2026-12-20T13:50:37.997Z",
+        "2026-12-20T13:51:08.019Z",
+        "2026-12-20T13:51:38.035Z",
+        "2026-12-20T13:52:08.051Z",
+        "2026-12-20T13:52:38.067Z",
+        "2026-12-20T13:53:08.083Z",
+        "2026-12-20T13:53:38.114Z",
+        "2026-12-20T13:54:08.144Z",
+        "2026-12-20T13:54:38.175Z",
+        "2026-12-20T13:55:08.187Z",
+        "2026-12-20T13:55:38.218Z",
+        "2026-12-20T13:56:08.243Z",
+        "2026-12-20T13:56:38.274Z",
+        "2026-12-20T13:57:08.279Z",
+        "2026-12-20T13:57:38.309Z",
+        "2026-12-20T13:58:08.312Z",
+        "2026-12-20T13:58:38.323Z",
+        "2026-12-20T13:59:08.354Z",
+        "2026-12-20T13:59:38.385Z",
+        "2026-12-20T14:00:08.389Z",
+        "2026-12-20T14:00:38.419Z",
+        "2026-12-20T14:01:08.448Z",
+        "2026-12-20T14:01:38.479Z",
+        "2026-12-20T14:02:08.510Z",
+        "2026-12-20T14:02:38.540Z",
+        "2026-12-20T14:03:08.563Z",
+        "2026-12-20T14:03:38.594Z",
+        "2026-12-20T14:04:08.624Z",
+        "2026-12-20T14:04:38.654Z",
+        "2026-12-20T14:05:08.684Z",
+        "2026-12-20T14:05:38.715Z",
+        "2026-12-20T14:06:08.746Z",
+        "2026-12-20T14:06:38.777Z",
+        "2026-12-20T14:07:08.803Z",
+        "2026-12-20T14:07:38.834Z",
+        "2026-12-20T14:08:08.865Z",
+        "2026-12-20T14:08:38.873Z",
+        "2026-12-20T14:09:08.904Z",
+        "2026-12-20T14:09:38.931Z",
+        "2026-12-20T14:10:08.947Z",
+        "2026-12-20T14:10:38.967Z",
+        "2026-12-20T14:11:08.994Z",
+        "2026-12-20T14:11:39.002Z",
+        "2026-12-20T14:12:09.032Z",
+        "2026-12-20T14:12:39.039Z",
+        "2026-12-20T14:13:09.059Z",
+        "2026-12-20T14:13:39.061Z",
+        "2026-12-20T14:14:09.065Z",
+        "2026-12-20T14:14:39.075Z",
+        "2026-12-20T14:15:09.106Z",
+        "2026-12-20T14:15:39.123Z",
+        "2026-12-20T14:16:09.149Z",
+        "2026-12-20T14:16:39.155Z",
+        "2026-12-20T14:17:09.185Z",
+        "2026-12-20T14:17:39.187Z",
+        "2026-12-20T14:18:09.203Z",
+        "2026-12-20T14:18:39.233Z"
+      ]
+    }
+  ],
+  "separateLocalEvidence": {
+    "interrupted": true,
+    "repairs": [
+      {
+        "taskIndex": 0,
+        "state": "success",
+        "durationMs": 157890,
+        "startUtc": "2026-12-19T16:43:33.524Z",
+        "endUtc": "2026-12-19T16:46:11.414Z",
+        "exit": 0,
+        "evidenceId": "c454e9a3-9d32-4452-9c9d-226e2ec6bc5d",
+        "evidence": {
+          "gate": "OK",
+          "candidateTestsPassed": 3,
+          "parentFailed": true,
+          "fixedPassed": true,
+          "target": "610b4b071efe3ddb239c1b846276dee0beb1fe51",
+          "fix": "610b4b071efe3ddb239c1b846276dee0beb1fe51",
+          "id": "c454e9a3-9d32-4452-9c9d-226e2ec6bc5d",
+          "historical": false,
+          "verdict": null,
+          "candidateSha": "548f1f4e9ea488af183223d3327d2abc3438789c",
+          "gateSha": "548f1f4e9ea488af183223d3327d2abc3438789c",
+          "shaMatchesCandidate": true,
+          "testsBefore": 3,
+          "testsAfter": 3,
+          "targetTestCount": 3,
+          "stages": {
+            "historian": {
+              "started": "2026-12-19T16:43:46.149Z",
+              "finished": "2026-12-19T16:43:51.773Z"
+            },
+            "investigator": {
+              "started": "2026-12-19T16:43:48.522Z",
+              "finished": "2026-12-19T16:43:51.774Z"
+            },
+            "join": {
+              "started": "2026-12-19T16:43:51.785Z",
+              "finished": "2026-12-19T16:46:11.279Z"
+            },
+            "json.js": {
+              "started": "2026-12-19T16:43:51.785Z",
+              "finished": "2026-12-19T16:46:06.781Z"
+            },
+            "clean.js": {
+              "started": "2026-12-19T16:46:06.782Z",
+              "finished": "2026-12-19T16:46:11.277Z"
+            }
+          },
+          "tirionSteps": [
+            {
+              "steps": 3,
+              "toolCalls": 4
+            }
+          ],
+          "siblingClassifications": {
+            "CLEAN": 1,
+            "CONFIRMED": 1,
+            "INCONCLUSIVE": 0
+          }
+        }
+      },
+      {
+        "taskIndex": 1,
+        "state": "success",
+        "durationMs": 110434,
+        "startUtc": "2026-12-19T16:53:33.529Z",
+        "endUtc": "2026-12-19T16:55:23.963Z",
+        "exit": 0,
+        "evidenceId": "4ca08f41-0d52-4ae3-8c7b-102f7a129474",
+        "evidence": {
+          "gate": "OK",
+          "candidateTestsPassed": 58,
+          "parentFailed": true,
+          "fixedPassed": true,
+          "target": "cc2326c2cb455046d302b8e8427ef7c30bcdb579",
+          "fix": "c501a70c1954ca23b0d5407b081e72e6da90ca6f",
+          "id": "4ca08f41-0d52-4ae3-8c7b-102f7a129474",
+          "historical": true,
+          "verdict": "REVIEW_READY",
+          "candidateSha": "56fb7131ad35a68016ad78c2d2bd8ae28c912d40",
+          "gateSha": "56fb7131ad35a68016ad78c2d2bd8ae28c912d40",
+          "shaMatchesCandidate": true,
+          "testsBefore": 58,
+          "testsAfter": 58,
+          "targetTestCount": 58,
+          "stages": {
+            "history": {
+              "started": "2026-12-19T16:53:42.075Z",
+              "finished": "2026-12-19T16:53:49.393Z"
+            },
+            "investigate": {
+              "started": "2026-12-19T16:53:49.399Z",
+              "finished": "2026-12-19T16:54:01.211Z"
+            },
+            "propose1": {
+              "started": "2026-12-19T16:54:01.214Z",
+              "finished": "2026-12-19T16:54:34.002Z"
+            },
+            "evaluate1": {
+              "started": "2026-12-19T16:54:34.006Z",
+              "finished": "2026-12-19T16:55:23.379Z"
+            },
+            "propose2": {
+              "started": "2026-12-19T16:55:23.385Z",
+              "finished": "2026-12-19T16:55:23.389Z"
+            },
+            "evaluate2": {
+              "started": "2026-12-19T16:55:23.397Z",
+              "finished": "2026-12-19T16:55:23.399Z"
+            },
+            "review": {
+              "started": "2026-12-19T16:55:23.403Z",
+              "finished": "2026-12-19T16:55:23.816Z"
+            }
+          },
+          "tirionSteps": [
+            {
+              "attempt": 1,
+              "steps": 3,
+              "toolCalls": 2
+            }
+          ],
+          "siblingClassifications": null
+        }
+      },
+      {
+        "taskIndex": 2,
+        "state": "success",
+        "durationMs": 139891,
+        "startUtc": "2026-12-19T17:03:33.540Z",
+        "endUtc": "2026-12-19T17:05:53.431Z",
+        "exit": 0,
+        "evidenceId": "db77fce1-853b-48e2-90e7-9862a55d06a8",
+        "evidence": {
+          "gate": "OK",
+          "candidateTestsPassed": 59,
+          "parentFailed": true,
+          "fixedPassed": true,
+          "target": "c501a70c1954ca23b0d5407b081e72e6da90ca6f",
+          "fix": "c77bbd0026de7e4b996930640da5585ff9d0a0fe",
+          "id": "db77fce1-853b-48e2-90e7-9862a55d06a8",
+          "historical": true,
+          "verdict": "REVIEW_READY",
+          "candidateSha": "711614416b4d4c9b8899dec1437e18e7242436f6",
+          "gateSha": "711614416b4d4c9b8899dec1437e18e7242436f6",
+          "shaMatchesCandidate": true,
+          "testsBefore": 59,
+          "testsAfter": 59,
+          "targetTestCount": 59,
+          "stages": {
+            "history": {
+              "started": "2026-12-19T17:03:42.850Z",
+              "finished": "2026-12-19T17:03:49.767Z"
+            },
+            "investigate": {
+              "started": "2026-12-19T17:03:49.778Z",
+              "finished": "2026-12-19T17:03:59.789Z"
+            },
+            "propose1": {
+              "started": "2026-12-19T17:03:59.793Z",
+              "finished": "2026-12-19T17:04:38.820Z"
+            },
+            "evaluate1": {
+              "started": "2026-12-19T17:04:38.844Z",
+              "finished": "2026-12-19T17:05:52.561Z"
+            },
+            "propose2": {
+              "started": "2026-12-19T17:05:52.575Z",
+              "finished": "2026-12-19T17:05:52.586Z"
+            },
+            "evaluate2": {
+              "started": "2026-12-19T17:05:52.596Z",
+              "finished": "2026-12-19T17:05:52.602Z"
+            },
+            "review": {
+              "started": "2026-12-19T17:05:52.612Z",
+              "finished": "2026-12-19T17:05:53.285Z"
+            }
+          },
+          "tirionSteps": [
+            {
+              "attempt": 1,
+              "steps": 3,
+              "toolCalls": 2
+            }
+          ],
+          "siblingClassifications": null
+        }
+      },
+      {
+        "taskIndex": 3,
+        "state": "success",
+        "durationMs": 164644,
+        "startUtc": "2026-12-19T17:13:33.531Z",
+        "endUtc": "2026-12-19T17:16:18.175Z",
+        "exit": 0,
+        "evidenceId": "53ba0b22-1548-4271-9449-81069d067194",
+        "evidence": {
+          "gate": "OK",
+          "candidateTestsPassed": 3,
+          "parentFailed": true,
+          "fixedPassed": true,
+          "target": "224651fd9c500254625667a8729ed07a930601df",
+          "fix": "224651fd9c500254625667a8729ed07a930601df",
+          "id": "53ba0b22-1548-4271-9449-81069d067194",
+          "historical": false,
+          "verdict": null,
+          "candidateSha": "46a632da932490661a1aa1dfd833076afb9356d9",
+          "gateSha": "46a632da932490661a1aa1dfd833076afb9356d9",
+          "shaMatchesCandidate": true,
+          "testsBefore": 3,
+          "testsAfter": 3,
+          "targetTestCount": 3,
+          "stages": {
+            "historian": {
+              "started": "2026-12-19T17:13:57.905Z",
+              "finished": "2026-12-19T17:14:05.982Z"
+            },
+            "investigator": {
+              "started": "2026-12-19T17:14:02.852Z",
+              "finished": "2026-12-19T17:14:05.983Z"
+            },
+            "join": {
+              "started": "2026-12-19T17:14:05.998Z",
+              "finished": "2026-12-19T17:16:17.944Z"
+            },
+            "json.js": {
+              "started": "2026-12-19T17:14:05.998Z",
+              "finished": "2026-12-19T17:16:11.727Z"
+            },
+            "clean.js": {
+              "started": "2026-12-19T17:16:11.728Z",
+              "finished": "2026-12-19T17:16:17.940Z"
+            }
+          },
+          "tirionSteps": [
+            {
+              "steps": 3,
+              "toolCalls": 4
+            }
+          ],
+          "siblingClassifications": {
+            "CLEAN": 1,
+            "CONFIRMED": 1,
+            "INCONCLUSIVE": 0
+          }
+        }
+      }
+    ],
+    "recovery": [
+      {
+        "stage": "historian",
+        "event": "started",
+        "at": "2026-12-19T16:40:51.461Z",
+        "process": 1
+      },
+      {
+        "stage": "investigator",
+        "event": "started",
+        "at": "2026-12-19T16:40:53.770Z",
+        "process": 1
+      },
+      {
+        "stage": "historian",
+        "event": "finished",
+        "at": "2026-12-19T16:40:58.302Z",
+        "process": 1
+      },
+      {
+        "stage": "investigator",
+        "event": "finished",
+        "at": "2026-12-19T16:40:58.304Z",
+        "process": 1
+      },
+      {
+        "stage": "join",
+        "event": "started",
+        "at": "2026-12-19T16:41:05.136Z",
+        "process": 2
+      },
+      {
+        "stage": "join",
+        "event": "finished",
+        "at": "2026-12-19T16:43:11.478Z",
+        "process": 2
+      }
+    ],
+    "tirionDevelopment": [
+      {
+        "name": "agents",
+        "start": "2026-12-19T16:32:42.599Z",
+        "end": "2026-12-19T16:36:03.508Z",
+        "steps": 29,
+        "calls": 29,
+        "completed": false
+      },
+      {
+        "name": "audit",
+        "start": "2026-12-19T16:45:09.485Z",
+        "end": "2026-12-19T16:47:54.635Z",
+        "steps": 15,
+        "calls": 17,
+        "completed": true
+      },
+      {
+        "name": "casebook",
+        "start": "2026-12-19T16:31:26.397Z",
+        "end": "2026-12-19T16:33:18.889Z",
+        "steps": 26,
+        "calls": 28,
+        "completed": true
+      },
+      {
+        "name": "contractbook",
+        "start": "2026-12-19T16:33:34.872Z",
+        "end": "2026-12-19T16:36:14.301Z",
+        "steps": 20,
+        "calls": 19,
+        "completed": false
+      },
+      {
+        "name": "discovery",
+        "start": "2026-12-19T16:30:29.558Z",
+        "end": "2026-12-19T16:32:23.007Z",
+        "steps": 13,
+        "calls": 17,
+        "completed": false
+      },
+      {
+        "name": "fix-discovery",
+        "start": "2026-12-19T16:35:20.018Z",
+        "end": "2026-12-19T16:38:53.641Z",
+        "steps": 24,
+        "calls": 23,
+        "completed": true
+      },
+      {
+        "name": "harden",
+        "start": "2026-12-19T16:34:36.143Z",
+        "end": "2026-12-19T16:34:42.009Z",
+        "steps": 0,
+        "calls": 0,
+        "completed": false
+      },
+      {
+        "name": "morning",
+        "start": "2026-12-19T16:40:53.911Z",
+        "end": "2026-12-19T16:44:53.247Z",
+        "steps": 11,
+        "calls": 10,
+        "completed": false
+      },
+      {
+        "name": "omega",
+        "start": "2026-12-19T16:32:54.568Z",
+        "end": "2026-12-19T16:36:30.712Z",
+        "steps": 24,
+        "calls": 26,
+        "completed": false
+      },
+      {
+        "name": "scout",
+        "start": "2026-12-19T16:44:35.511Z",
+        "end": "2026-12-19T16:49:40.595Z",
+        "steps": 27,
+        "calls": 27,
+        "completed": true
+      },
+      {
+        "name": "shift",
+        "start": "2026-12-19T16:31:12.574Z",
+        "end": "2026-12-19T16:31:59.995Z",
+        "steps": 7,
+        "calls": 14,
+        "completed": true
+      },
+      {
+        "name": "timing",
+        "start": "2026-12-19T16:33:10.416Z",
+        "end": "2026-12-19T16:34:55.412Z",
+        "steps": 24,
+        "calls": 23,
+        "completed": false
+      }
+    ]
+  }
+}

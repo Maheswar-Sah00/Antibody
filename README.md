@@ -85,3 +85,17 @@ Open runs/shift-v2/SHIFT-UUID/morning.html locally. The 43 jobs start ten minute
 ## Development disclosure
 
 Codex led the initial implementation. Tirion was the primary coding tool for the second iteration, drafting the Omega discovery graph, sibling checks, case generation, scheduler, automatic candidate selection, dashboard and audit. Codex directed the work, reviewed and corrected drafts, integrated the components, tested recovery and prepared documentation. Runtime repairs use Tirion. SonarQube Community checks isolated candidate revisions and SonarQube Cloud analyzes the public project separately.
+
+## December 20 evidence
+
+[Hosted workflow](https://github.com/Maheswar-Sah00/Antibody/actions/runs/50595263440) · [Sanitized log](runs/night-shift.json)
+
+The workflow ran unattended from 07:14:22 to 14:18:50 UTC across two consecutive Linux jobs. All 43 scheduled checks completed. The first and last check span 7 h 4 min 27 s. Time inside check subprocesses totaled 4 min 59 s. The remaining time was scheduled waiting and handoff. The second runner began checking 33.3 seconds after the first finished. Neither segment recorded a suspension. Each segment correctly reports false for the single-run seven-hour flag.
+
+| Experiment | Result |
+| --- | --- |
+| 12 seeded sibling cases | 12 matching failures and 12 passing controls |
+| 31 historical replays | 2 known bugs reproduced on their parents, 1 did not reproduce and 28 were inconclusive |
+| Separate local repairs | 2 historical patches passed 58 and 59 tests. Two seeded patches passed 3 tests each. All four candidate revisions matched their passing local SonarQube analyses. |
+
+The hosted run used check-only mode with no model credentials. The local shifts were interrupted by Windows standby. The repair receipts and a separate stop/resume test appear under separateLocalEvidence. No new upstream bug or automatic merge is claimed. Tirion development receipts include incomplete sessions whose drafts were subsequently corrected. To replay the hosted checks, manually dispatch the Antibody unattended regression shift workflow.
