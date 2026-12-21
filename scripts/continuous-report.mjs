@@ -367,7 +367,7 @@ function pill(label, n, color) {
 }
 
 function repoTable() {
-  const repos = Object.keys(byRepo).sort()
+  const repos = Object.keys(byRepo).sort((a,b)=>a.localeCompare(b))
   if (!repos.length) return '<p class="muted">No results yet.</p>'
   return `<table>
     <thead><tr>
@@ -442,7 +442,7 @@ function nextActionsHtml() {
 }
 
 function queueBreakdown() {
-  const lines = Object.entries(queueByKind).sort()
+  const lines = Object.entries(queueByKind).sort(([a],[b])=>a.localeCompare(b))
   if (!lines.length) return '<p class="muted">Empty queue.</p>'
   return `<ul class="kv-list">${lines.map(([k, v]) => `<li><span>${esc(k)}</span><strong>${v}</strong></li>`).join('')}</ul>`
 }

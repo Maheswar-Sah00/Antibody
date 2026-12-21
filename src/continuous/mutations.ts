@@ -171,7 +171,7 @@ export function mutations(file: string, source: string): Mutation[] {
       if (/^\d+$/.test(val) && !isDeclarationName(node)) {
         const pos = node.getStart(sf)
         const end = node.getEnd()
-        const n = parseInt(val, 10)
+        const n = Number.parseInt(val, 10)
         emit(pos, end, val, String(n + 1), 'boundary')
         if (n > 0) emit(pos, end, val, String(n - 1), 'boundary')
       }

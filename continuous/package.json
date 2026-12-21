@@ -1,0 +1,17 @@
+{
+  "name": "lab",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@date-fns/tz": "1.5.0",
+    "@date-fns/utc": "2.1.1",
+    "ava": "6.4.1",
+    "fast-check": "3.23.2",
+    "mocha": "10.8.2",
+    "parse-ms": "4.0.0",
+    "sanctuary": "3.1.0",
+    "sanctuary-identity": "2.1.0",
+    "sinon": "7.5.0",
+    "vitest": "4.0.18"
+  }
+}

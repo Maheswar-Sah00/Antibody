@@ -1,11 +1,14 @@
-import {readFileSync,existsSync,mkdirSync,writeFileSync} from 'node:fs'
-import {join,dirname,resolve} from 'node:path'
+import {readdirSync,lstatSync,readFileSync,existsSync,mkdirSync,writeFileSync} from 'node:fs'
+import {join,resolve} from 'node:path'
 import {generate} from '../src/continuous/witness.ts'
 import {git,hash,json,read,revision} from '../src/live/tools.ts'
 import {scan} from '../src/live/sonar.ts'
-const path=resolve(process.argv[2])
-const work=dirname(path)
-if(!work.startsWith(resolve('runs/continuous/active/jobs')+(process.platform.startsWith('win')?'\\':'/')))throw Error('Invalid job folder')
+const jobs=resolve('runs/continuous/active/jobs')
+const entry=readdirSync(jobs,{withFileTypes:true}).find(e=>e.isDirectory()&&/^[a-f0-9]{20}$/.test(e.name)&&join(jobs,e.name,'proposal.json')===resolve(process.argv[2]))
+if(!entry)throw Error('Unknown job')
+const work=join(jobs,entry.name)
+const path=join(work,'proposal.json')
+if(!lstatSync(path).isFile())throw Error('Invalid proposal')
 const t=JSON.parse(readFileSync(path,'utf8'))
 if(!/^[a-z-]+$/.test(t.repo)||t.file!=='index.js'||t.test!=='test.js'||!/^[0-9a-f]{40}$/.test(t.sha))throw Error('Unsupported job')
 const root='runs/targets/'+t.repo

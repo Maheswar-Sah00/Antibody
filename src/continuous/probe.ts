@@ -65,8 +65,7 @@ export function parseTap(output:string):{count:number,failures:string[],status:'
  for(const line of notOkLines){
   if(skipPattern.test(line))continue
   // Extract the name part after "not ok N - "
-  const nameMatch=line.match(/^not ok\s+\d+\s+-\s+(.+?)(?:\s+#.*)?$/)
-  const name=nameMatch?nameMatch[1].trim():line.replace(/^not ok\s*\d*\s*-?\s*/,'').trim()
+  const name=line.slice(6).trimStart().replace(/^\d+\b/,'').trimStart().replace(/^-/,'').split(' #')[0].trim()
   assertionFailures.push(name)
  }
 
@@ -96,8 +95,8 @@ export function parseTap(output:string):{count:number,failures:string[],status:'
  }
 
  // Fallback: ava-style "X passing", "X failing"
- const avaPass=output.match(/(\d+)\s+test[s]?\s+passed/i)
- const avaFail=output.match(/(\d+)\s+test[s]?\s+failed/i)
+ const avaPass=output.match(/\b(\d{1,9})\s{1,10}tests?\s{1,10}passed/i)
+ const avaFail=output.match(/\b(\d{1,9})\s{1,10}tests?\s{1,10}failed/i)
  if(avaPass||avaFail){
   const passed=avaPass?Number(avaPass[1]):0
   const failed=avaFail?Number(avaFail[1]):0

@@ -1,3 +1,4 @@
+import {normalizeWitness} from './normalize.ts'
 import {existsSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {mkdtempSync} from 'node:fs'
@@ -136,14 +137,15 @@ export function generate(file:string,source:string,tests:string,change:string,di
  if(!afterSeed||afterSeed.trim().length===0)throw Error('No test was appended to witness.js')
 
  // Security checks on the appended snippet
- rejectUnsafe(afterSeed)
+ const snippet=normalizeWitness(afterSeed,tests)
+ rejectUnsafe(snippet)
 
  // Exclude credentials
  const apiKey=env.ANTHROPIC_API_KEY??''
  if(apiKey&&generated.includes(apiKey))throw Error('Generated witness contains credential')
 
- // Store the full generated file (seed + appended test) in dir/witness.js
- writeFileSync(witnessPath,generated)
+ // Store only the validated test body
+ writeFileSync(witnessPath,snippet)
 
- return generated
+ return snippet
 }
