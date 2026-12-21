@@ -30,6 +30,13 @@ function render(n){
  const tr=$('tbody').insertRow()
  for(const value of [repo,labels[status]||status.replaceAll('_',' '),tests??'—',line??'—',at.slice(11,19)])tr.insertCell().textContent=value
  const d=document.createElement('details'),sm=document.createElement('summary')
+ if(id==='1dccdac6fd40eb9b97a3'){
+  const a=document.createElement('a')
+  a.href='#case'
+  a.textContent='Review case →'
+  tr.insertCell().append(a)
+  continue
+ }
  sm.textContent=id.slice(0,6)
  d.append(sm,id+' '+at)
  tr.insertCell().append(d)
@@ -54,7 +61,7 @@ function play(el,lines,t){
  el.textContent=lines[0]
  el.timer=setInterval(()=>{el.textContent+='\n'+lines[i++];if(i===lines.length)clearInterval(el.timer)},t)
 }
-const build=['14:52:12   Tirion  /  v3-omega','           16 tool calls  ·  12 successes  ·  4 errors','14:55:42   Completed  /  exit 0']
+const build=['14:52:12   Tirion  /  v3-omega','read_slice   src/live/discover.ts','write_file   src/continuous/engine.ts','tsc --noEmit   failed · draft needed review','14:55:42   16 calls · 4 errors · session ended']
 function replay(){play($('#trace'),build,1700)}
 $('#trace').textContent=build.join('\n')
 const stages=['16:38:45   Historian      saved','16:38:49   Investigator   saved','           Process stopped','16:39:06   Restart        checkpoint loaded','16:39:10   Skeptic        complete']
