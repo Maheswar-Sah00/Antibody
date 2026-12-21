@@ -10,7 +10,7 @@ export async function investigatePair(x:{
 	file:string
 	test:string
 	witness:string
-	history:{before:{count:number,failures:string[]}}
+	history:{before:{count:number,failures:string[],signature?:string|null}}
 	dir:string
 	repair:boolean
 }){
@@ -115,6 +115,7 @@ export async function investigatePair(x:{
 			classification='CLEAN'
 		}else if(
 			!checkA.pass&&
+			!!checkA.signature&&checkA.signature===checkB.signature&&checkA.signature===x.history.before.signature&&
 			checkA.failures.length===historicalFailures.length&&
 			checkA.count===historicalCount&&
 			checkA.failures.every((f:string)=>historicalFailures.includes(f))&&

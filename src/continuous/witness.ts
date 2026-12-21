@@ -1,5 +1,5 @@
 import {normalizeWitness} from './normalize.ts'
-import {existsSync,writeFileSync,mkdirSync} from 'node:fs'
+import {existsSync,writeFileSync,mkdirSync,renameSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {mkdtempSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -145,7 +145,8 @@ export function generate(file:string,source:string,tests:string,change:string,di
  if(apiKey&&generated.includes(apiKey))throw Error('Generated witness contains credential')
 
  // Store only the validated test body
- writeFileSync(witnessPath,snippet)
+ writeFileSync(witnessPath+'.tmp',snippet)
+ renameSync(witnessPath+'.tmp',witnessPath)
 
  return snippet
 }

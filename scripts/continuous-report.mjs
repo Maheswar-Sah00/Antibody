@@ -62,6 +62,10 @@ function fmtDate(ts) {
 
 const events = readJsonl(join(root, 'events.jsonl'))
 const results = readJsonl(join(root, 'results.jsonl'))
+// Older evidence recorded names only. Require fresh assertion evidence for confirmation.
+for(const r of results){
+ if(r.status==='REPRODUCED'&&r.signatureVerified!==true)r.status='NEEDS_ASSERTION_REVIEW'
+}
 const queue = readJson(join(root, 'queue.json'), [])
 const status = readJson(join(root, 'status.json'), { succeeded: [], failed: [], errors: {} })
 
@@ -77,11 +81,11 @@ if (!shiftStart) {
 } else if (shiftEnd) {
   runState = shiftEnd.interrupted || gapAbort ? 'interrupted' : 'complete'
 } else {
-  runState = gapAbort ? 'interrupted' : 'live'
+  runState = gapAbort || Date.now()-Date.parse(events.at(-1).timestamp)>100000 ? 'interrupted' : 'live'
 }
 
 const shiftStartTs = shiftStart?.timestamp
-const shiftEndTs = shiftEnd?.timestamp ?? (runState === 'live' ? new Date().toISOString() : null)
+const shiftEndTs = shiftEnd?.timestamp ?? (runState === 'live' ? new Date().toISOString() : events.at(-1)?.timestamp)
 
 // ─── Wall-time and gap analysis ───────────────────────────────────────────────
 
@@ -159,7 +163,9 @@ const restartDetected = (() => {
   return starts.length > 1
 })()
 
-const eightHourFlag =
+const times = [shiftStartMs,...events.filter(e=>e.event==='heartbeat').map(e=>Date.parse(e.timestamp)),shiftEndMs].filter(Number.isFinite)
+const pulseGap = times.slice(1).reduce((m,v,i)=>Math.max(m,v-times[i]),0)
+const eightHourFlag = pulseGap<=GAP_LIMIT_MS &&
   totalElapsedMs != null &&
   totalElapsedMs >= EIGHT_HOURS_MS &&
   largestGapMs <= GAP_LIMIT_MS &&
@@ -177,7 +183,7 @@ for (const job of queue) {
 
 // A "timezone trial" is a mutation job for a repo/file with zone !== 'UTC' (date-fns date DST sweep)
 // An "injected mutation" is any mutation job
-// Unique injected mutations: distinct by (repo, payload.mutant.id) if available, else by job.id for mutation kind
+// Planned distinct changes distinct by (repo, payload.mutant.id) if available, else by job.id for mutation kind
 
 function classifyJob(job) {
   if (!job) return 'unknown'
@@ -227,8 +233,8 @@ const statusGroups = {
   test_patch_ready: [],
   no_baseline: [],
   inconclusive: [],
-  historical_real: [],   // history/repair with actual live-run state (not generated/unsupported)
-  historical_generated: [], // TEST_PATCH_READY from history kind
+  historical_replay: [],   // history/repair with actual live-run state (not generated/unsupported)
+  review_ready: [], // TEST_PATCH_READY from history kind
   unsupported: [],
   interrupted_review: [],
   unstable: [],
@@ -241,17 +247,15 @@ for (const r of results) {
   const status = r.status
 
   if (status === 'KILLED') statusGroups.killed.push(r)
-  else if (status === 'TEST_PATCH_READY') {
-    if (kind === 'history' || kind === 'repair') statusGroups.historical_generated.push(r)
-    else statusGroups.test_patch_ready.push(r)
-  }
+  else if (status === 'TEST_PATCH_READY') statusGroups.test_patch_ready.push(r)
   else if (status === 'SURVIVED') statusGroups.survived.push(r)
   else if (status === 'NO_BASELINE') statusGroups.no_baseline.push(r)
   else if (status === 'INCONCLUSIVE') statusGroups.inconclusive.push(r)
   else if (status === 'UNSTABLE') statusGroups.unstable.push(r)
   else if (status === 'INTERRUPTED_REVIEW') statusGroups.interrupted_review.push(r)
   else if (status === 'UNSUPPORTED_OR_UNPROVEN') statusGroups.unsupported.push(r)
-  else if (kind === 'history' || kind === 'repair') statusGroups.historical_real.push(r)
+  else if (status==='REVIEW_READY' && r.gate==='OK') statusGroups.review_ready.push(r)
+  else if (kind === 'history' || kind === 'repair') statusGroups.historical_replay.push(r)
   else statusGroups.other.push(r)
 }
 
@@ -287,7 +291,10 @@ const queueComplete = queue.filter(j => completedIds.has(j.id)).length
 // ─── Evidence ledger and next actions ────────────────────────────────────────
 
 const nextActions = []
+const unverified=results.filter(r=>r.status==='NEEDS_ASSERTION_REVIEW').length
+if(unverified)nextActions.push({priority:'warn',action:'Compare old and current failure values before claiming a reproduction',count:unverified})
 
+if(statusGroups.review_ready.length)nextActions.push({priority:'high',action:'Review verified repair patches',count:statusGroups.review_ready.length})
 if (statusGroups.test_patch_ready.length > 0) {
   nextActions.push({ priority: 'high', action: 'Review TEST_PATCH_READY patches', count: statusGroups.test_patch_ready.length, repos: [...new Set(statusGroups.test_patch_ready.map(r => r.repo))] })
 }
@@ -300,8 +307,8 @@ if (statusGroups.no_baseline.length > 0) {
 if (statusGroups.inconclusive.length > 0) {
   nextActions.push({ priority: 'low', action: 'Review INCONCLUSIVE results (flaky tests?)', count: statusGroups.inconclusive.length, repos: [...new Set(statusGroups.inconclusive.map(r => r.repo))] })
 }
-if (statusGroups.historical_real.length > 0) {
-  nextActions.push({ priority: 'info', action: 'Inspect historical repair results', count: statusGroups.historical_real.length })
+if (statusGroups.historical_replay.length > 0) {
+  nextActions.push({ priority: 'info', action: 'Inspect historical comparisons', count: statusGroups.historical_replay.length })
 }
 if (runState === 'interrupted') {
   nextActions.push({ priority: 'warn', action: 'Run was interrupted — rerun to complete remaining jobs', count: queuePending })
@@ -318,6 +325,7 @@ const summary = {
     totalElapsedMs,
     activeWallMs,
     largestGapMs,
+    heartbeatGapMs:pulseGap,
     eightHourFlag,
     restartDetected,
   },
@@ -337,8 +345,8 @@ const summary = {
     no_baseline: statusGroups.no_baseline.length,
     inconclusive: statusGroups.inconclusive.length,
     unstable: statusGroups.unstable.length,
-    historical_real: statusGroups.historical_real.length,
-    historical_generated: statusGroups.historical_generated.length,
+    historical_replay: statusGroups.historical_replay.length,
+    review_ready: statusGroups.review_ready.length,
     unsupported: statusGroups.unsupported.length,
     interrupted_review: statusGroups.interrupted_review.length,
     other: statusGroups.other.length,
@@ -398,7 +406,7 @@ function resultsTable(rows, cols) {
   return `<table>
     <thead><tr>${show.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
     <tbody>
-    ${rows.slice(0, 200).map(r => `<tr>${show.map(c => {
+    ${rows.map(r => `<tr>${show.map(c => {
       let v = r[c]
       if (c === 'id') v = shortId(r.id)
       if (c === 'status') return `<td><span class="status-${esc(String(v ?? '').toLowerCase().replace(/_/g,'-'))}">${esc(String(v ?? '—'))}</span></td>`
@@ -413,15 +421,16 @@ function timelineSection() {
   const maxT = shiftEndMs ?? mergedIntervals[mergedIntervals.length - 1][1]
   const span = maxT - minT || 1
   const W = 600
+  const outages=times.slice(1).map((t,i)=>t-times[i]>GAP_LIMIT_MS?`<rect x="${Math.max(0, (times[i]-minT)*W/span)}" y="10" width="${(t-times[i])*W/span}" height="20" fill="#f97316"/>`:'').join('')
   const bars = mergedIntervals.map(([a, b]) => {
     const x = Math.round(((a - minT) / span) * W)
     const w = Math.max(2, Math.round(((b - a) / span) * W))
     return `<rect x="${x}" y="10" width="${w}" height="20" rx="3" class="bar-active"/>`
   }).join('')
   return `<div class="timeline-wrap">
-    <svg width="${W}" height="40" class="timeline-svg" aria-label="Activity timeline">
+    <svg viewBox="0 0 600 40" width="100%" class="timeline-svg" aria-label="Activity timeline">
       <rect x="0" y="10" width="${W}" height="20" rx="3" class="bar-bg"/>
-      ${bars}
+      ${bars}${outages}
     </svg>
     <div class="timeline-labels">
       <span>${esc(fmtDate(shiftStartTs))}</span>
@@ -569,11 +578,13 @@ details[open]>summary::before{transform:rotate(90deg)}
 
 /* Scrollable table wrapper */
 .table-scroll{overflow-x:auto}
+details[open]{padding-bottom:12px}header{flex-wrap:wrap}.card{min-width:0}.timeline-labels{flex-wrap:wrap;gap:4px}td{overflow-wrap:anywhere}#matches{color:var(--teal)}.action-item{flex-wrap:wrap}
+@media(max-width:680px){.grid2,.grid4{grid-template-columns:1fr}.card{padding:14px}main{padding:12px}.timeline-svg{max-width:100%}header{padding:14px}h1{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>🧬 Antibody Continuous</h1>
+  <h1>Antibody · Shift report</h1>
   ${stateBadge}
   <div class="report-meta">
     Generated ${esc(fmtDate(new Date().toISOString()))}
@@ -582,6 +593,10 @@ details[open]>summary::before{transform:rotate(90deg)}
 </header>
 
 <main>
+<section class="card section"><h2>Morning review</h2>
+<p>${statusGroups.review_ready.length} repair candidates and ${statusGroups.test_patch_ready.length} test patches passed review gates. No changes were merged.</p>
+<p>${statusGroups.survived.length} changes passed the original tests twice. Check whether they change observable behavior before treating them as missing coverage.</p>
+<a style="color:var(--teal)" href="#search">Search all results ↓</a></section>
 
 <!-- ── Overview cards ── -->
 <div class="grid3 section">
@@ -595,7 +610,7 @@ details[open]>summary::before{transform:rotate(90deg)}
   </div>
   <div class="card stat-card">
     <div class="stat-num">${esc(fmtDuration(activeWallMs))}</div>
-    <div class="stat-label">Active wall time</div>
+    <div class="stat-label">Time with open jobs</div>
   </div>
 </div>
 
@@ -606,15 +621,16 @@ details[open]>summary::before{transform:rotate(90deg)}
   <table>
     ${statRow('Run state', stateBadge)}
     ${statRow('Total elapsed', esc(fmtDuration(totalElapsedMs ?? 0)))}
-    ${statRow('Active wall time (merged parallel)', esc(fmtDuration(activeWallMs)))}
-    ${statRow('Largest gap (incl. edges)', esc(fmtDuration(largestGapMs)))}
+    ${statRow('Time with at least one job open', esc(fmtDuration(activeWallMs)))}
+    ${statRow('Longest period between jobs',esc(fmtDuration(largestGapMs)))}
+    ${statRow('Largest heartbeat gap',esc(fmtDuration(pulseGap)))}
     ${statRow('Restart detected', restartDetected ? '<span class="c-survived">Yes</span>' : '<span class="c-killed">No</span>')}
   </table>
   ${eightHourFlag
     ? `<div class="callout callout-ok">✓ 8-hour shift flag met: elapsed ≥ 8 h, largest gap ≤ 100 s, no restart, no interruption.</div>`
     : `<div class="callout callout-warn">8-hour shift flag NOT met (requires elapsed ≥ 8h, gap ≤ 100s, no restart, no interruption).</div>`}
-  ${largestGapMs > GAP_LIMIT_MS
-    ? `<div class="callout callout-err">⚠ Gap of ${esc(fmtDuration(largestGapMs))} exceeds 100 s threshold.</div>`
+  ${Math.max(pulseGap,largestGapMs) > GAP_LIMIT_MS
+    ? `<div class="callout callout-err">Heartbeat or dispatch gap of ${esc(fmtDuration(Math.max(pulseGap,largestGapMs)))}. Open-job time includes this interruption.</div>`
     : ''}
 </div>
 
@@ -630,7 +646,7 @@ details[open]>summary::before{transform:rotate(90deg)}
     </div>
     <div style="margin-top:.5rem;font-size:.82rem;color:var(--muted)">
       Unique injected mutations: <strong style="color:var(--teal-pale)">${uniqueMutationCount}</strong>
-      &nbsp;·&nbsp; Timezone trials: <strong style="color:var(--teal-pale)">${totalTzTrials}</strong>
+      &nbsp;·&nbsp; Planned non-UTC trials <strong style="color:var(--teal-pale)">${totalTzTrials}</strong>
     </div>
   </div>
 
@@ -643,8 +659,8 @@ details[open]>summary::before{transform:rotate(90deg)}
       ${statRow('No baseline', `<span class="c-warn">${statusGroups.no_baseline.length}</span>`)}
       ${statRow('Inconclusive', `<span class="c-muted">${statusGroups.inconclusive.length}</span>`)}
       ${statRow('Unstable', `<span class="c-muted">${statusGroups.unstable.length}</span>`)}
-      ${statRow('Historical (real repair)', `<span class="c-muted">${statusGroups.historical_real.length}</span>`)}
-      ${statRow('Historical (generated patch)', `<span class="c-ready">${statusGroups.historical_generated.length}</span>`)}
+      ${statRow('Historical replays', `<span class="c-muted">${statusGroups.historical_replay.length}</span>`)}
+      ${statRow('Review-ready repairs', `<span class="c-ready">${statusGroups.review_ready.length}</span>`)}
       ${statRow('Unsupported / unproven', `<span class="c-muted">${statusGroups.unsupported.length}</span>`)}
       ${statRow('Interrupted review', `<span class="c-warn">${statusGroups.interrupted_review.length}</span>`)}
     </table>
@@ -665,42 +681,45 @@ details[open]>summary::before{transform:rotate(90deg)}
 
 <!-- ── Detailed Results ── -->
 <div class="card section">
-  <h2>Detailed Results</h2>
+  <h2>Detailed results</h2>
+  <label for="search">Find a repository, file or result</label>
+  <input id="search" type="search" style="display:block;width:100%;font:inherit;padding:12px;margin:8px 0;border-radius:8px">
+  <output id="matches" aria-live="polite"></output>
 
   ${statusGroups.test_patch_ready.length ? `
   <details>
     <summary>TEST_PATCH_READY (${statusGroups.test_patch_ready.length})</summary>
-    <div class="table-scroll">${resultsTable(statusGroups.test_patch_ready, ['id','repo','file','mutation','zone'])}</div>
+    <div class="table-scroll">${resultsTable(statusGroups.test_patch_ready, ['id','repo','file','line','mutation','zone'])}</div>
   </details>` : ''}
 
   ${statusGroups.survived.length ? `
   <details>
     <summary>SURVIVED — review leads (${statusGroups.survived.length})</summary>
-    <div class="table-scroll">${resultsTable(statusGroups.survived, ['id','repo','file','mutation','zone'])}</div>
+    <div class="table-scroll">${resultsTable(statusGroups.survived, ['id','repo','file','line','mutation','zone'])}</div>
   </details>` : ''}
 
   ${statusGroups.killed.length ? `
   <details>
     <summary>KILLED (${statusGroups.killed.length})</summary>
-    <div class="table-scroll">${resultsTable(statusGroups.killed, ['id','repo','file','mutation','zone'])}</div>
+    <div class="table-scroll">${resultsTable(statusGroups.killed, ['id','repo','file','line','mutation','zone'])}</div>
   </details>` : ''}
 
   ${statusGroups.no_baseline.length ? `
   <details>
     <summary>NO_BASELINE (${statusGroups.no_baseline.length})</summary>
-    <div class="table-scroll">${resultsTable(statusGroups.no_baseline, ['id','repo','file','mutation','zone'])}</div>
+    <div class="table-scroll">${resultsTable(statusGroups.no_baseline, ['id','repo','file','line','mutation','zone'])}</div>
   </details>` : ''}
 
   ${statusGroups.inconclusive.length ? `
   <details open>
     <summary>INCONCLUSIVE (${statusGroups.inconclusive.length})</summary>
-    <div class="table-scroll">${resultsTable(statusGroups.inconclusive, ['id','repo','file','mutation','zone'])}</div>
+    <div class="table-scroll">${resultsTable(statusGroups.inconclusive, ['id','repo','file','line','mutation','zone'])}</div>
   </details>` : ''}
 
-  ${statusGroups.historical_real.length || statusGroups.historical_generated.length ? `
+  ${statusGroups.historical_replay.length || statusGroups.review_ready.length ? `
   <details>
-    <summary>Historical / Repair (${statusGroups.historical_real.length + statusGroups.historical_generated.length})</summary>
-    <div class="table-scroll">${resultsTable([...statusGroups.historical_real, ...statusGroups.historical_generated], ['id','repo','fix','status','gate'])}</div>
+    <summary>Historical / Repair (${statusGroups.historical_replay.length + statusGroups.review_ready.length})</summary>
+    <div class="table-scroll">${resultsTable([...statusGroups.historical_replay, ...statusGroups.review_ready], ['id','repo','fix','status','gate'])}</div>
   </details>` : ''}
 
   ${statusGroups.unstable.length || statusGroups.unsupported.length || statusGroups.interrupted_review.length || statusGroups.other.length ? `
@@ -714,14 +733,22 @@ details[open]>summary::before{transform:rotate(90deg)}
 
 </main>
 <script>
-// Optional: lightweight client-side filter for status pills (no external deps)
-document.querySelectorAll('.filter-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const f=btn.dataset.filter
-    document.querySelectorAll('tbody tr').forEach(row=>{
-      row.style.display=(!f||row.textContent.includes(f))?'':'none'
-    })
-  })
+const search=document.querySelector('#search')
+const blocks=Array.from(document.querySelectorAll('details')).map(d=>({d,initial:d.open,rows:Array.from(d.querySelectorAll('tbody tr')).map(row=>[row,(row.textContent+' '+d.querySelector('summary').textContent).toLowerCase()])}))
+search.addEventListener('input',()=>{
+ const q=search.value.toLowerCase().trim()
+ let count=0
+ for(const {d,rows,initial} of blocks){
+  let n=0
+  for(const [row,label] of rows){
+   row.hidden=!label.includes(q)
+   if(!row.hidden)n++
+  }
+  count+=n
+  d.hidden=q!==''&&!n
+  d.open=q?n>0:initial
+ }
+ document.querySelector('#matches').textContent=q?count+' matches':''
 })
 </script>
 </body>

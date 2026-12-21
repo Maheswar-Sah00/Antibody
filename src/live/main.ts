@@ -58,8 +58,8 @@ function investigate(){
  const checks=runProbe('target',original)
  const again=runProbe('repeat',original)
  const reference=fetchResult('history').before
- const stable=same(checks,again)
- const reproduced=stable&&!checks.pass&&same(checks,reference)
+ const stable=same(checks,again)&&checks.signature===again.signature
+ const reproduced=stable&&!checks.pass&&!!checks.signature&&checks.signature===reference.signature&&same(checks,reference)
  const current=revision(repo,'HEAD')
  const head=current===target?checks:runProbe('head',snapshot(repo,current,file))
  const native=probe(path('native-head'),file,snapshot(repo,current,file),test,snapshot(repo,current,test))

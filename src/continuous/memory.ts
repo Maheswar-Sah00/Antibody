@@ -105,12 +105,12 @@ export function prioritize<T extends {repo: string, mutant: {line: number, kind:
   }
 
   // For each (file, line, kind) track the best (lowest priority number = highest importance) status seen
-  const areaKey = (file: string, line: number, kind: string): string =>
-    `${file}\0${line}\0${kind}`
+  const areaKey = (repo: string, file: string, line: number, kind: string): string =>
+    `${repo}\0${file}\0${line}\0${kind}`
 
   const bestStatus = new Map<string, number>()
   for (const entry of entries) {
-    const key = areaKey(entry.file, entry.line, entry.kind)
+    const key = areaKey(entry.repo,entry.file, entry.line, entry.kind)
     const p = statusPriority(entry.status)
     const existing = bestStatus.get(key)
     if (existing === undefined || p < existing) {
@@ -120,7 +120,7 @@ export function prioritize<T extends {repo: string, mutant: {line: number, kind:
 
   // Assign priority to each row
   const rowPriority = (row: T): number => {
-    const key = areaKey(row.file, row.mutant.line, row.mutant.kind)
+    const key = areaKey(row.repo,row.file, row.mutant.line, row.mutant.kind)
     return bestStatus.get(key) ?? 1 // no data = 1
   }
 

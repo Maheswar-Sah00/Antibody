@@ -92,7 +92,7 @@ async function historical(job,work){
  if(!p||!existsSync(p))return {id,status:'UNSUPPORTED_OR_UNPROVEN'}
  const r=load(p)
  const a=r.attempts.at(-1)
- return {id,status:r.state,fix:r.config.fixed,tests:r.history.after.count,sha:a?.proposal.sha,gate:a?.evaluation.sonar?.gate,analyzed:a?.evaluation.sonar?.analyzed,leads:r.investigation.related.ranked.length}
+ return {id,status:r.state,signatureVerified:!!r.investigation?.checks?.signature&&r.investigation.checks.signature===r.history.before.signature,fix:r.config.fixed,tests:r.history.after.count,sha:a?.proposal.sha,gate:a?.evaluation.sonar?.gate,analyzed:a?.evaluation.sonar?.analyzed,leads:r.investigation.related.ranked.length}
 }
 const handlers={
  historian:async(job,_,work)=>job.kind==='mutation'?baseline(job.payload):historical(job,work),
@@ -144,7 +144,7 @@ const handlers={
  reporter:async(job,p,work)=>{
   const t=job.payload
   const status=p.quality.accepted?'TEST_PATCH_READY':p.skeptic.status
-  const row={id:job.id,repo:job.repo,kind:job.kind,file:t.file,sha:t.sha,zone:t.zone,line:t.mutant?.line,mutation:t.mutant?.kind,fix:t.fix,status,tests:p.historian.count??p.historian.tests,gate:p.quality.gate??p.historian.gate,generated:p.testEngineer.generated,validated:p.verifier.validated}
+  const row={id:job.id,repo:job.repo,kind:job.kind,file:t.file,sha:t.sha,zone:t.zone,line:t.mutant?.line,mutation:t.mutant?.kind,fix:t.fix,status,signatureVerified:p.historian.signatureVerified,tests:p.historian.count??p.historian.tests,gate:p.quality.gate??p.historian.gate,generated:p.testEngineer.generated,validated:p.verifier.validated}
   if(t.mutant)await remember(dir,{...row,kind:t.mutant.kind,duration:p.investigator.duration??0})
   if(!existsSync(join(work,'record.json'))){
    atomic(join(work,'record.json'),row)

@@ -2,6 +2,19 @@
 
 Replay a past bug against today's code. If the same assertions still fail, generate a minimal repair in an isolated workspace and verify it before review.
 
+[SonarQube Cloud](https://sonarcloud.io/dashboard?id=Maheswar-Sah00_Antibody) · [CI](https://github.com/Maheswar-Sah00/Antibody/actions/workflows/sonar.yml) · [Hosted continuous checks](https://github.com/Maheswar-Sah00/Antibody/actions/workflows/continuous.yml)
+
+## Check one project
+
+Use Node 22.18+, Git and Docker. Start with a trusted local Git checkout that has a self-contained ESM index.js and test.js using node:test or the included AVA runner. No provider account is required.
+
+    npm ci --ignore-scripts
+    docker build -t antibody-check:v3 continuous
+    npm run inspect -- /path/to/project --smoke
+    npm run inspect -- /path/to/project
+
+The sample tests up to three changes. The full command resumes from the same commit, so finished jobs are reused. The queue tests a copy of the committed files inside a container and never edits your checkout. See runs/project/COMMIT/summary.json for line numbers and individual changes that passed twice. Check whether each change is observable before adding tests. An unsupported baseline stops the investigation.
+
 ## Quick start
 
 Use Node 22.18 or later, Git and Docker. The offline fixture needs no model account.
@@ -112,7 +125,11 @@ Use a fresh checkout for a new run. This mode requires Docker, Node 22.18+, Git,
     node scripts/continuous.mjs --smoke
     node scripts/continuous.mjs
 
-The smoke test is four no-model investigations. For a recovery drill, set ANTIBODY_STOP_AFTER=investigator before its first launch. Exit 75 is deliberate. Clear the variable and repeat the smoke command. Compare events in runs/continuous/preflight/events.jsonl. A live shift has separate state in runs/continuous/active. Workers dispatch immediately whenever either slot opens. They drain in-flight work after eight hours and stop earlier on exhaustion or a long heartbeat gap. Restarting reuses finished stages but starts a new time window. A partially started historical investigation requires review.
+The smoke test is four no-model investigations. For a recovery drill, set ANTIBODY_STOP_AFTER=investigator before its first launch. Exit 75 is deliberate. Clear the variable and repeat the smoke command. Compare events in runs/continuous/preflight/events.jsonl. Run **npm run morning** for a searchable offline report at runs/continuous/report/index.html. A live shift has separate state in runs/continuous/active. Workers dispatch immediately whenever either slot opens. They drain in-flight work after eight hours and stop earlier on exhaustion or a long heartbeat gap. Restarting reuses finished stages but starts a new time window. A partially started historical investigation requires review.
+
+The hosted workflow uses two sequential four-hour jobs with disjoint queues. It disables model calls and does not create patches. Report the runner handoff separately. Local replay evidence must not be presented as hosted repairs.
+
+A failure now requires matching expected and actual values across the parent and both target attempts. Historical reports from older revisions with matching names alone need review. A failing test with a changed expectation does not prove the same defect recurred.
 
 The planner pins public code. It enumerates individual changes to operators, constants and return values, then interleaves the experiments with historical checks. Some date calculations run across daylight-saving and fractional-offset timezones. These are separate trials of the same mutation. The adapters run selected original test files in isolated containers with pinned source snapshots and separately installed runners. Their results apply to those tests and that environment only.
 

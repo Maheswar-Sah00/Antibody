@@ -258,3 +258,14 @@ test('prioritize handles malformed jsonl lines gracefully', () => {
     cleanup(root)
   }
 })
+
+test('priorities stay inside the originating repository',()=>{
+ const root=tmpRoot()
+ try{
+  const path=join(root,'memory.jsonl')
+  writeFileSync(path,JSON.stringify({...baseEntry,file:'index.js',line:1,kind:'comparison',status:'SURVIVED'}))
+  const match=row('index.js',1,'comparison','same')
+  const other={...match,repo:'another',label:'different'}
+  assert.equal(prioritize([other,match],path)[0].label,'same')
+ } finally {cleanup(root)}
+})

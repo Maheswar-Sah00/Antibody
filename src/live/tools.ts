@@ -1,3 +1,4 @@
+import {signature} from '../continuous/signature.ts'
 import {spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {join,resolve} from 'node:path'
@@ -81,7 +82,7 @@ export function probe(dir:string,file:string,code:string,test:string,witness:str
  const pass=p.status===0 && count>0 && (ava?Number(output.match(/^# pass (\d+)/m)?.[1])===count:/^# fail 0$/m.test(output) && /^# skipped 0$/m.test(output))
  const assertion=p.status===1 && failures.length>0 && (ava?(output.match(/name: AssertionError/g)??[]).length===failures.length:/ERR_ASSERTION/.test(output)) && !/SyntaxError|ReferenceError|ERR_MODULE_NOT_FOUND|timed out|TypeError/.test(output)
  if(!pass&&!assertion)throw Error('Invalid test run at '+dir+' '+output.slice(-350))
- return {pass,count,failures,witness:hash(witness),source:hash(code)}
+ return {pass,count,failures,signature:pass?null:signature(output),witness:hash(witness),source:hash(code)}
 }
 export function ask(file:string,source:string,context:string,receipt:string){
  const workspace=mkdtempSync(join(tmpdir(),'antibody-live-'))

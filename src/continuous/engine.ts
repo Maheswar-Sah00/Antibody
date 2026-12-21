@@ -195,7 +195,6 @@ export async function shift(
  const pulse=setInterval(()=>{checkGap();heartbeat()},30000)
  const dispatch=async(job:Job)=>{
   if(checkGap())return
-  checkGap()
   const jobDir=join(root,'jobs',job.id)
   const result=await runJob(job,jobDir,handlers,stageNames,eventsPath,stopAfter)
   checkGap()
