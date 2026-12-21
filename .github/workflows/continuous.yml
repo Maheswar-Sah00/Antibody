@@ -1,0 +1,42 @@
+name: Antibody continuous real repository checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: continuous-checks
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 280
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        segment: [1, 2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.x'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: docker build -t antibody-ava:6 legacy
+      - run: docker build -t antibody-check:v3 continuous
+      - run: node scripts/continuous-fetch.mjs
+      - run: node scripts/continuous-plan.mjs
+      - name: Work through distinct investigations without scheduled waits
+        env:
+          AB_SEGMENT: ${{ matrix.segment }}
+          ANTIBODY_CHECK_ONLY: '1'
+        run: node scripts/continuous.mjs
+      - name: Record sanitized stage times and verdicts
+        if: always()
+        run: |
+          if test -f runs/continuous/active/events.jsonl; then
+            node scripts/continuous-report.mjs
+            node scripts/measure.mjs
+          fi

@@ -1,0 +1,72 @@
+[
+  {
+    "repo": "array-move",
+    "owner": "sindresorhus",
+    "sha": "eb93aa311a97bb9b40e96440e05c9121021c9130"
+  },
+  {
+    "repo": "camelcase",
+    "owner": "sindresorhus",
+    "sha": "78cb275991c513b7fc824a4ba8f6a99de021df57"
+  },
+  {
+    "repo": "date-fns",
+    "owner": "date-fns",
+    "sha": "a9739fb3e5384a810e90d7376446f6d84ecc5029"
+  },
+  {
+    "repo": "decamelize",
+    "owner": "sindresorhus",
+    "sha": "48866469ca1793e1f163a964fc77e839f5038a3f"
+  },
+  {
+    "repo": "escape-string-regexp",
+    "owner": "sindresorhus",
+    "sha": "a7f7dabaf336bda98d2166848af15d9168b10bcf"
+  },
+  {
+    "repo": "indent-string",
+    "owner": "sindresorhus",
+    "sha": "4d37be9198352c1ff458e377d60a88797f0cd666"
+  },
+  {
+    "repo": "parse-ms",
+    "owner": "sindresorhus",
+    "sha": "c065907a36031d0ec5eadd99d93d5a4caf48c376"
+  },
+  {
+    "repo": "pretty-bytes",
+    "owner": "sindresorhus",
+    "sha": "a35ed21bb4169c0bf40942ffa2987a06b8cd2854"
+  },
+  {
+    "repo": "pretty-ms",
+    "owner": "sindresorhus",
+    "sha": "a0410bb189906b25000fc118ce06ba84c07971c6"
+  },
+  {
+    "repo": "quick-lru",
+    "owner": "sindresorhus",
+    "sha": "651b51f02e3bae95918c51d8f4fd4fb5d8effda2"
+  },
+  {
+    "repo": "ramda",
+    "owner": "ramda",
+    "sha": "2e6dfaf00dff3255e3324b36841c0ea4411e3466"
+  },
+  {
+    "repo": "round-to",
+    "owner": "sindresorhus",
+    "sha": "e7ce97d8c3d59c2ff5851a1307a129830dfcb10e"
+  },
+  {
+    "repo": "semver-regex",
+    "owner": "sindresorhus",
+    "sha": "a7447c8f05e5f7e73392cb20cc68e8c09d259dcb"
+  },
+  {
+    "repo": "strip-indent",
+    "owner": "sindresorhus",
+    "sha": "a554228432c72f531fc93041d711399001ffffa9"
+  }
+]

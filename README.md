@@ -99,3 +99,25 @@ The workflow ran unattended from 07:14:22 to 14:18:50 UTC across two consecutive
 | Separate local repairs | 2 historical patches passed 58 and 59 tests. Two seeded patches passed 3 tests each. All four candidate revisions matched their passing local SonarQube analyses. |
 
 The hosted run used check-only mode with no model credentials. The local shifts were interrupted by Windows standby. The repair receipts and a separate stop/resume test appear under separateLocalEvidence. No new upstream bug or automatic merge is claimed. Tirion development receipts include incomplete sessions whose drafts were subsequently corrected. To replay the hosted checks, manually dispatch the Antibody unattended regression shift workflow.
+
+## Continuous investigations
+
+Use a fresh checkout for a new run. This mode requires Docker, Node 22.18+, Git, local Tirion and SonarQube setup. Read the model and testing limits below first.
+
+    npm ci --ignore-scripts
+    docker build -t antibody-ava:6 legacy
+    docker build -t antibody-check:v3 continuous
+    node scripts/continuous-fetch.mjs
+    node scripts/continuous-plan.mjs
+    node scripts/continuous.mjs --smoke
+    node scripts/continuous.mjs
+
+The smoke test is four no-model investigations. For a recovery drill, set ANTIBODY_STOP_AFTER=investigator before its first launch. Exit 75 is deliberate. Clear the variable and repeat the smoke command. Compare events in runs/continuous/preflight/events.jsonl. A live shift has separate state in runs/continuous/active. Workers dispatch immediately whenever either slot opens. They drain in-flight work after eight hours and stop earlier on exhaustion or a long heartbeat gap. Restarting reuses finished stages but starts a new time window. A partially started historical investigation requires review.
+
+The planner pins public code. It enumerates individual changes to operators, constants and return values, then interleaves the experiments with historical checks. Some date calculations run across daylight-saving and fractional-offset timezones. These are separate trials of the same mutation. The adapters run selected original test files in isolated containers with pinned source snapshots and separately installed runners. Their results apply to those tests and that environment only.
+
+Each Omega job saves stage artifacts and a checkpoint. A passing baseline is required. KILLED means an assertion detected the injected change. SURVIVED means two executions passed despite it, possibly because the change is equivalent. A survivor is a test-review lead. NO_BASELINE, INCONCLUSIVE and UNSUPPORTED_OR_UNPROVEN need investigation. A memory ledger retains outcomes.
+
+The paid workflow can invoke up to two Tirion repairs per known historical example (two examples), and at most one new boundary test in each of six eligible libraries. These are request limits. New tests must pass on the original and catch the change twice. Test patch review also requires a local candidate gate and matching revision. Patches stay local. No upstream writes or automatic merges. SonarQube Cloud checks Antibody separately.
+
+Tirion drafted the continuous mutation generator, planner, Omega runner, result parser, test generator, memory code and unit tests. Codex integrated and corrected these components and implemented dispatch and verification glue. Some Tirion sessions wrote code before ending with a denied tool request.
