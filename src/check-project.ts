@@ -1,4 +1,4 @@
-import {realpathSync,statSync,lstatSync,existsSync,mkdirSync,readFileSync} from 'node:fs'
+import {readdirSync,realpathSync,statSync,lstatSync,existsSync,mkdirSync,readFileSync} from 'node:fs'
 import {resolve,join,parse} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {git,revision,json} from './live/tools.ts'
@@ -64,9 +64,21 @@ async function check(repo:string,smoke:boolean){
  console.log(JSON.stringify(result,null,2))
  if(records.length!==jobs.length)process.exitCode=1
 }
+export function selectProject(input:string, approved:string[]){
+ const selected=approved.find(path=>resolve(path)===resolve(input))
+ if(!selected)throw Error('List this trusted checkout in projects.local.json first')
+ return resolve(selected)
+}
+function projects():string[]{
+ const root=resolve('runs/targets')
+ const dirs=existsSync(root)?readdirSync(root,{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>join(root,d.name)):[]
+ const extra=existsSync('projects.local.json')?JSON.parse(readFileSync('projects.local.json','utf8')):[]
+ if(!Array.isArray(extra)||!extra.every(p=>typeof p==='string'&&p.trim()))throw Error('Expected a JSON array of checkout paths')
+ return dirs.concat(extra)
+}
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(!process.argv[2])throw Error('Usage: npm run inspect -- <local-git-repo> [--smoke]')
- const requested=realpathSync.native(process.argv[2])
+ const requested=realpathSync.native(selectProject(process.argv[2],projects()))
  if(requested===parse(requested).root||!statSync(requested).isDirectory())throw Error('Select a project directory')
  const metadata=lstatSync(join(requested,'.git'),{throwIfNoEntry:false})
  if(!metadata||!(metadata.isFile()||metadata.isDirectory()))throw Error('Select a Git working tree root')

@@ -10,6 +10,9 @@ Use Node 22.18+, Git and Docker. Start with a trusted local Git checkout that ha
 
     npm ci --ignore-scripts
     docker build -t antibody-check:v3 continuous
+
+Create a local `projects.local.json` containing a JSON array such as `["/path/to/project"]`. Only list trusted checkouts. Direct checkout folders inside `runs/targets` are already available.
+
     npm run inspect -- /path/to/project --smoke
     npm run inspect -- /path/to/project
 

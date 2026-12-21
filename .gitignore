@@ -6,3 +6,5 @@ runs/
 coverage/
 .scannerwork/
 *.log
+
+projects.local.json
