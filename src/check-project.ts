@@ -1,5 +1,5 @@
-import {existsSync,mkdirSync,readFileSync} from 'node:fs'
-import {resolve,join} from 'node:path'
+import {realpathSync,statSync,lstatSync,existsSync,mkdirSync,readFileSync} from 'node:fs'
+import {resolve,join,parse} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {git,revision,json} from './live/tools.ts'
 import {mutations,applyMutation} from './continuous/mutations.ts'
@@ -66,5 +66,9 @@ async function check(repo:string,smoke:boolean){
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(!process.argv[2])throw Error('Usage: npm run inspect -- <local-git-repo> [--smoke]')
- await check(resolve(process.argv[2]),process.argv.includes('--smoke'))
+ const requested=realpathSync.native(process.argv[2])
+ if(requested===parse(requested).root||!statSync(requested).isDirectory())throw Error('Select a project directory')
+ const metadata=lstatSync(join(requested,'.git'),{throwIfNoEntry:false})
+ if(!metadata||!(metadata.isFile()||metadata.isDirectory()))throw Error('Select a Git working tree root')
+ await check(requested,process.argv.includes('--smoke'))
 }
