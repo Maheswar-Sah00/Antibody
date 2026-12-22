@@ -1,0 +1,218 @@
+{
+  "workflow": "https://github.com/Maheswar-Sah00/Antibody/actions/runs/50820795169",
+  "revision": "5a17e78",
+  "mode": "Two sequential hosted jobs. No paid calls or patch generation. Name-only reproductions require assertion review.",
+  "elapsed": 28949920,
+  "handoff": 57348,
+  "active": 28892436,
+  "total": 22192,
+  "windows": [
+    {
+      "job": "156842543817",
+      "start": "2026-12-21T14:21:05.706Z",
+      "end": "2026-12-21T18:22:06.566Z",
+      "elapsed": 14460860,
+      "active": 14460797,
+      "heartbeatCount": 471,
+      "maxGap": 43179,
+      "peak": 2,
+      "idleMax": 61,
+      "gaps": 0,
+      "failed": 0,
+      "dispatched": 11412,
+      "counts": {
+        "SURVIVED": 1919,
+        "KILLED": 7851,
+        "NO_BASELINE": 116,
+        "REPRODUCED": 3,
+        "INCONCLUSIVE": 1444,
+        "NOT_REPRODUCED": 11,
+        "UNSUPPORTED_OR_UNPROVEN": 68
+      },
+      "byRepo": {
+        "camelcase": {
+          "SURVIVED": 7,
+          "KILLED": 41,
+          "INCONCLUSIVE": 8,
+          "NOT_REPRODUCED": 3,
+          "UNSUPPORTED_OR_UNPROVEN": 9
+        },
+        "date-fns": {
+          "KILLED": 7645,
+          "INCONCLUSIVE": 1369,
+          "SURVIVED": 1888
+        },
+        "pretty-ms": {
+          "KILLED": 37,
+          "REPRODUCED": 2,
+          "INCONCLUSIVE": 14,
+          "NOT_REPRODUCED": 1,
+          "UNSUPPORTED_OR_UNPROVEN": 16,
+          "SURVIVED": 3
+        },
+        "array-move": {
+          "NO_BASELINE": 6,
+          "UNSUPPORTED_OR_UNPROVEN": 3
+        },
+        "decamelize": {
+          "KILLED": 9,
+          "INCONCLUSIVE": 4,
+          "SURVIVED": 1,
+          "UNSUPPORTED_OR_UNPROVEN": 5,
+          "NOT_REPRODUCED": 2
+        },
+        "indent-string": {
+          "KILLED": 7,
+          "INCONCLUSIVE": 1,
+          "NOT_REPRODUCED": 1,
+          "UNSUPPORTED_OR_UNPROVEN": 4
+        },
+        "semver-regex": {
+          "INCONCLUSIVE": 1,
+          "UNSUPPORTED_OR_UNPROVEN": 4
+        },
+        "ramda": {
+          "KILLED": 49,
+          "INCONCLUSIVE": 14,
+          "SURVIVED": 8,
+          "NO_BASELINE": 3
+        },
+        "pretty-bytes": {
+          "NO_BASELINE": 103,
+          "UNSUPPORTED_OR_UNPROVEN": 6,
+          "NOT_REPRODUCED": 3,
+          "INCONCLUSIVE": 2
+        },
+        "strip-indent": {
+          "NO_BASELINE": 4,
+          "UNSUPPORTED_OR_UNPROVEN": 2
+        },
+        "quick-lru": {
+          "KILLED": 46,
+          "INCONCLUSIVE": 30,
+          "SURVIVED": 8,
+          "UNSUPPORTED_OR_UNPROVEN": 9
+        },
+        "parse-ms": {
+          "SURVIVED": 1,
+          "KILLED": 9,
+          "UNSUPPORTED_OR_UNPROVEN": 3,
+          "INCONCLUSIVE": 1,
+          "REPRODUCED": 1
+        },
+        "round-to": {
+          "SURVIVED": 3,
+          "KILLED": 8,
+          "UNSUPPORTED_OR_UNPROVEN": 5,
+          "NOT_REPRODUCED": 1
+        },
+        "escape-string-regexp": {
+          "UNSUPPORTED_OR_UNPROVEN": 2
+        }
+      }
+    },
+    {
+      "job": "156842543339",
+      "start": "2026-12-21T18:23:03.914Z",
+      "end": "2026-12-21T22:23:35.626Z",
+      "elapsed": 14431712,
+      "active": 14431639,
+      "heartbeatCount": 469,
+      "maxGap": 59482,
+      "peak": 2,
+      "idleMax": 71,
+      "gaps": 0,
+      "failed": 0,
+      "dispatched": 10780,
+      "counts": {
+        "KILLED": 7227,
+        "SURVIVED": 2090,
+        "REPRODUCED": 2,
+        "NO_BASELINE": 91,
+        "INCONCLUSIVE": 1254,
+        "UNSUPPORTED_OR_UNPROVEN": 97,
+        "NOT_REPRODUCED": 19
+      },
+      "byRepo": {
+        "ramda": {
+          "KILLED": 718,
+          "INCONCLUSIVE": 212,
+          "SURVIVED": 215,
+          "NO_BASELINE": 17
+        },
+        "parse-ms": {
+          "SURVIVED": 2,
+          "KILLED": 4,
+          "UNSUPPORTED_OR_UNPROVEN": 4,
+          "NOT_REPRODUCED": 1
+        },
+        "pretty-ms": {
+          "REPRODUCED": 1,
+          "KILLED": 52,
+          "INCONCLUSIVE": 26,
+          "UNSUPPORTED_OR_UNPROVEN": 12,
+          "SURVIVED": 10
+        },
+        "pretty-bytes": {
+          "NO_BASELINE": 60,
+          "UNSUPPORTED_OR_UNPROVEN": 12,
+          "NOT_REPRODUCED": 2,
+          "INCONCLUSIVE": 1
+        },
+        "escape-string-regexp": {
+          "NO_BASELINE": 1,
+          "UNSUPPORTED_OR_UNPROVEN": 4
+        },
+        "round-to": {
+          "INCONCLUSIVE": 9,
+          "KILLED": 34,
+          "SURVIVED": 11,
+          "NOT_REPRODUCED": 4,
+          "UNSUPPORTED_OR_UNPROVEN": 6
+        },
+        "strip-indent": {
+          "NO_BASELINE": 5,
+          "UNSUPPORTED_OR_UNPROVEN": 5
+        },
+        "quick-lru": {
+          "INCONCLUSIVE": 11,
+          "KILLED": 29,
+          "SURVIVED": 6,
+          "UNSUPPORTED_OR_UNPROVEN": 11
+        },
+        "camelcase": {
+          "SURVIVED": 2,
+          "INCONCLUSIVE": 7,
+          "KILLED": 24,
+          "NOT_REPRODUCED": 6,
+          "UNSUPPORTED_OR_UNPROVEN": 18,
+          "REPRODUCED": 1
+        },
+        "date-fns": {
+          "KILLED": 6357,
+          "INCONCLUSIVE": 983,
+          "SURVIVED": 1843
+        },
+        "array-move": {
+          "NO_BASELINE": 8,
+          "UNSUPPORTED_OR_UNPROVEN": 3
+        },
+        "indent-string": {
+          "KILLED": 2,
+          "INCONCLUSIVE": 2,
+          "UNSUPPORTED_OR_UNPROVEN": 5
+        },
+        "decamelize": {
+          "INCONCLUSIVE": 3,
+          "KILLED": 7,
+          "SURVIVED": 1,
+          "NOT_REPRODUCED": 6,
+          "UNSUPPORTED_OR_UNPROVEN": 8
+        },
+        "semver-regex": {
+          "UNSUPPORTED_OR_UNPROVEN": 9
+        }
+      }
+    }
+  ]
+}

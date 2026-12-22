@@ -12,6 +12,8 @@ let page=0,rows
 const labels={KILLED:'Detected',SURVIVED:'Survived',REVIEW_READY:'Historical repair',REPRODUCED:'Needs assertion review',NOT_REPRODUCED:'Did not recur',UNSUPPORTED_OR_UNPROVEN:'Unsupported or unproven'}
 function selectRun(key){
  rows=runs[key].rows
+ $('#evidence').hidden=key!=='hosted'
+ document.querySelectorAll('#switch button').forEach(b=>b.classList.toggle('blue',b.textContent===key))
  $('#period').textContent=runs[key].title
  $('#note').textContent=runs[key].note
  $('#s').replaceChildren(new Option('All outcomes',''))

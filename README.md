@@ -1,5 +1,9 @@
 # Antibody
 
+[Open the morning report](https://maheswar-sah00.github.io/Antibody/#report) · [Run log](runs/run-log.md) · [Local result viewer](https://maheswar-sah00.github.io/Antibody/#inspect)
+
+The December 21 hosted workflow processed 22,192 checks across two sequential workers with 8h 01m 32s in progress and a 57s handoff. It ran on 5a17e78 without generation. Historical matches require review. Use the Local tab for the earlier interrupted shift shown in the walkthrough. Tirion used Anthropic Claude models. OpenAI Codex also assisted development and verification.
+
 Replay a past bug against today's code. If the same assertions still fail, generate a minimal repair in an isolated workspace and verify it before review.
 
 [SonarQube Cloud](https://sonarcloud.io/dashboard?id=Maheswar-Sah00_Antibody) · [CI](https://github.com/Maheswar-Sah00/Antibody/actions/workflows/sonar.yml) · [Hosted continuous checks](https://github.com/Maheswar-Sah00/Antibody/actions/workflows/continuous.yml)
